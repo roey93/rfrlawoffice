@@ -64,7 +64,12 @@ header.site nav{display:flex;align-items:center;justify-content:space-between;ga
 .hero .lead{color:rgba(255,255,255,.8);font-size:17.5px;max-width:58ch}
 .hero .cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
 .emb{justify-self:center;width:min(100%,360px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,rgba(232,199,102,.16),rgba(14,27,51,0) 65%);border:1px solid rgba(201,162,39,.35)}.emb img{width:64%}
-@media(max-width:820px){.hero{padding:64px 0 120px}.hero .wrap{grid-template-columns:1fr}.emb{width:200px;order:-1;justify-self:start}}
+.hero{padding-bottom:0}.hero .wrap{align-items:end}.hero .wrap>div:first-child{padding-bottom:150px}
+.portrait{position:relative;justify-self:center;width:min(100%,420px);align-self:end}
+.halo{position:absolute;left:50%;bottom:90px;width:118%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle at 50% 42%,#f6efdc 0%,#e8d6a4 38%,rgba(201,162,39,.55) 62%,rgba(201,162,39,0) 72%)}
+.portrait img{position:relative;width:100%;height:auto;filter:drop-shadow(0 20px 30px rgba(0,0,0,.35))}
+.plate{position:absolute;right:-6px;bottom:118px;background:var(--navy);border:1px solid var(--gold);padding:10px 16px;font-size:12px;color:rgba(255,255,255,.75);line-height:1.35;box-shadow:0 10px 24px rgba(0,0,0,.3)}.plate b{display:block;font-family:'Cormorant Garamond',serif;font-size:19px;color:var(--gold-l);font-weight:600}
+@media(max-width:820px){.hero{padding-top:48px}.hero .wrap{grid-template-columns:1fr;gap:10px}.hero .wrap>div:first-child{padding-bottom:0}.portrait{width:min(78%,330px);margin-bottom:-2px}.halo{bottom:60px}.plate{bottom:110px;right:-10px}.hero .portrait{order:2}.quick{margin-top:-70px}}
 /* quick cards */
 .quick{position:relative;z-index:2;margin-top:-92px;padding:0}
 .qgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
@@ -139,7 +144,7 @@ footer{background:#0a1426;color:rgba(255,255,255,.72);padding:64px 0 28px;font-s
 .reveal{opacity:1}
 @media(prefers-reduced-motion:no-preference){.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}.reveal.in{opacity:1;transform:none}}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LegalService", "name": "Roy Fernando, S.H. & Rekan Law Office", "alternateName": "RFR Law Office", "url": "https://rfrlawoffice.my.id/en/", "email": "royfernando78@gmail.com", "telephone": "+6281399999176", "inLanguage": "en", "areaServed": {"@type": "Country", "name": "Indonesia"}, "founder": {"@type": "Person", "name": "Roy Fernando, S.H.", "jobTitle": "Advocate & Legal Consultant", "alumniOf": {"@type": "CollegeOrUniversity", "name": "Universitas Esa Unggul"}}, "knowsAbout": ["Litigation and Non-Litigation", "Indonesian Employment Law", "Industrial Relations Disputes", "Civil Law", "Corporate Law", "Criminal Law", "Family Law"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LegalService", "name": "Roy Fernando, S.H. & Rekan Law Office", "alternateName": "RFR Law Office", "url": "https://rfrlawoffice.my.id/en/", "email": "royfernando78@gmail.com", "telephone": "+6281399999176", "inLanguage": "en", "areaServed": {"@type": "Country", "name": "Indonesia"}, "founder": {"@type": "Person", "name": "Roy Fernando, S.H.", "jobTitle": "Advocate & Legal Consultant"}, "knowsAbout": ["Litigation and Non-Litigation", "Indonesian Employment Law", "Industrial Relations Disputes", "Civil Law", "Corporate Law", "Criminal Law", "Family Law"]}</script>
 </head>
 <body>
 <div class="topbar"><div class="wrap">
@@ -159,14 +164,14 @@ footer{background:#0a1426;color:rgba(255,255,255,.72);padding:64px 0 28px;font-s
     <p class="lead">Litigation and non-litigation matters in civil, employment, corporate, criminal, and family law, handled with thorough analysis and clear communication from the first consultation.</p>
     <div class="cta"><a class="btn btn-gold" href="#praktik">View Practice Areas</a><a class="btn btn-line" href="../kalkulator-hak-pekerja.html">Try the Severance Calculator</a></div>
   </div>
-  <div class="emb"><img src="../img/logo-rfr.webp" width="640" height="561" alt=""></div>
+  <div class="portrait"><span class="halo"></span><img src="../img/roy-fernando.webp" width="716" height="1097" alt="Roy Fernando, S.H." fetchpriority="high"><span class="plate"><b>Roy Fernando, S.H.</b>Advocate & Legal Consultant</span></div>
 </div></section>
 
 <section class="quick"><div class="wrap"><div class="qgrid"><a class="qcard" href="#praktik"><span class="qn">01</span><h3>Practice Areas</h3><p>Six areas of practice, from employment disputes to family law.</p><span class="more">Learn more →</span></a><a class="qcard" href="../company-profile.html"><span class="qn">02</span><h3>Firm Profile</h3><p>Background, vision and mission, and how we work (in Bahasa Indonesia).</p><span class="more">Learn more →</span></a><a class="qcard" href="#alat"><span class="qn">03</span><h3>Legal Tools</h3><p>Free severance calculator and company regulation check under Indonesian law.</p><span class="more">Learn more →</span></a><a class="qcard" href="#artikel"><span class="qn">04</span><h3>Insights</h3><p>Practice notes on legal issues for individuals and companies.</p><span class="more">Learn more →</span></a></div></div></section>
 
 <section id="tentang"><div class="wrap about">
   <div class="reveal"><span class="eyebrow">About</span><h2 style="font-size:clamp(32px,4vw,44px);margin:8px 0 22px">Background</h2><p>Roy Fernando, S.H. is an Indonesian advocate handling civil, employment, corporate, criminal, and family matters, both in court and through out-of-court resolution such as negotiation and mediation.</p><p>Our approach puts care into building the legal strategy, keeps clients clearly informed, and aims for practical outcomes while maintaining the procedural diligence that responsible legal practice requires.</p></div>
-  <div class="creds reveal"><div class="cred"><div class="cl">Education</div><div class="cv">Bachelor of Law (S.H.) — Universitas Esa Unggul</div></div><div class="cred"><div class="cl">In legal practice</div><div class="cv">Since 2021</div></div><div class="cred"><div class="cl">Practice focus</div><div class="cv">Litigation &amp; Non-Litigation</div></div></div>
+  <div class="creds reveal"><div class="cred"><div class="cl">Practice focus</div><div class="cv">Litigation &amp; Non-Litigation</div></div><div class="cred"><div class="cl">Main areas</div><div class="cv">Employment, civil, corporate, criminal, and family law</div></div><div class="cred"><div class="cl">Services</div><div class="cv">Advice, assistance, and representation in negotiations and court proceedings</div></div></div>
 </div></section>
 
 <section id="praktik" class="practice"><div class="wrap">
