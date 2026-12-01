@@ -54,20 +54,31 @@ header.site nav{display:flex;align-items:center;justify-content:space-between;ga
 .nav-cta{border:1px solid var(--navy);padding:10px 20px;font-size:14px;font-weight:600;border-radius:2px}.nav-cta:hover{background:var(--navy);color:#fff}
 @media(max-width:980px){.navlinks{display:none}}@media(max-width:520px){.brand{font-size:18px}.brand img{width:38px}.topbar .ct span{display:none}}
 /* hero */
-.hero{position:relative;background:linear-gradient(135deg,var(--navy) 0%,#1b2f5c 100%);color:#fff;padding:84px 0 160px;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(201,162,39,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(201,162,39,.06) 1px,transparent 1px);background-size:44px 44px}
-.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:52px;align-items:center}
+.hero{position:relative;color:#fff;background:#0e1b33 url("../img/hero-rfr.webp") no-repeat right center/auto 100%;min-height:clamp(560px,52vw,680px);display:flex;align-items:center;padding:72px 0 64px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0e1b33 0%,rgba(14,27,51,.97) 34%,rgba(14,27,51,.6) 50%,rgba(14,27,51,.12) 64%,rgba(14,27,51,0) 72%)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(0deg,#0e1b33,rgba(14,27,51,0))}
+.hero .wrap{position:relative;z-index:1;width:100%}
+.hero .wrap>div{max-width:540px}
 .hero .eyebrow{color:var(--gold-l)}
-.hero h1{color:#fff;font-size:clamp(36px,4.6vw,58px);margin:16px 0 20px;text-wrap:balance}
+.hero h1{color:#fff;font-size:clamp(36px,4.4vw,56px);margin:14px 0 18px;text-wrap:balance}
 .hero h1 em{font-style:italic;color:var(--gold-l);font-weight:500}
-.hero .lead{color:rgba(255,255,255,.82);font-size:17px;max-width:54ch}
+.hero .lead{color:rgba(255,255,255,.84);font-size:17px}
 .hero .cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
-.hero-img{position:relative;margin:0}
-.hero-img::before{content:"";position:absolute;inset:-14px 14px 14px -14px;border:1px solid rgba(201,162,39,.55)}
-.hero-img img{position:relative;width:100%;aspect-ratio:4/3.2;height:auto;object-fit:cover;object-position:62% 40%;box-shadow:0 30px 60px rgba(0,0,0,.4)}
-@media(max-width:900px){.hero{padding:56px 0 130px}.hero .wrap{grid-template-columns:1fr;gap:40px}.hero-img{order:-1}.hero-img img{aspect-ratio:16/10}.quick{margin-top:-70px}}
+@media(max-width:1000px){.hero{display:block;min-height:0;background-size:auto clamp(400px,62vw,560px);background-position:47% 0;padding:clamp(330px,52vw,470px) 0 40px}.hero::before{background:linear-gradient(180deg,rgba(14,27,51,0) 0,rgba(14,27,51,.1) clamp(200px,32vw,300px),rgba(14,27,51,.9) clamp(330px,52vw,470px),#0e1b33 clamp(400px,62vw,560px))}.hero .wrap>div{max-width:640px}}
+/* news strip */
+.news{background:#0e1b33;color:#fff;padding:8px 0 64px}
+.news .head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:18px}
+.news .head span{font-size:12.5px;letter-spacing:.24em;text-transform:uppercase;color:rgba(255,255,255,.7);font-weight:600}
+.ctrl{display:flex;gap:8px}.ctrl button{width:44px;height:44px;border:1px solid rgba(232,199,102,.6);background:transparent;color:var(--gold-l);font-size:18px;cursor:pointer;border-radius:2px}.ctrl button:hover{background:rgba(232,199,102,.12)}
+.track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 36px)/3);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}.track::-webkit-scrollbar{display:none}
+.ncard{scroll-snap-align:start;display:flex;flex-direction:column;background:#fff;color:var(--ink);border-radius:10px;padding:24px 24px 22px;min-height:190px;transition:transform .2s}.ncard:hover{transform:translateY(-3px)}
+.ncard .nt{font-size:12.5px;font-weight:700;letter-spacing:.06em;color:#b8860b;text-transform:uppercase}
+.ncard h3{font-family:Inter,sans-serif;font-size:18px;font-weight:600;line-height:1.4;margin:10px 0 0;color:var(--navy)}
+.ncard .more{color:#9a6b17}
+.dots{display:flex;gap:10px;justify-content:center;margin-top:22px}.dots button{width:12px;height:12px;border:0;background:rgba(255,255,255,.85);cursor:pointer;padding:0}.dots button[aria-current=true]{background:var(--gold)}
+@media(max-width:1000px){.track{grid-auto-columns:calc((100% - 18px)/2)}}@media(max-width:620px){.track{grid-auto-columns:88%}.ctrl{display:none}}
 /* quick cards */
-.quick{position:relative;z-index:2;margin-top:-92px;padding:0}
+.quick{position:relative;padding:64px 0 0}
 .qgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
 .qcard{display:flex;flex-direction:column;background:#fff;border:1px solid var(--hair);border-top:3px solid var(--gold);padding:26px 24px;box-shadow:0 18px 40px rgba(14,27,51,.1);transition:transform .2s}
 .qcard:hover{transform:translateY(-4px)}.qn{font-family:'Cormorant Garamond',serif;font-size:30px;color:var(--gold);line-height:1}
@@ -160,7 +171,12 @@ footer{background:#0a1426;color:rgba(255,255,255,.72);padding:64px 0 28px;font-s
     <p class="lead">Litigation and non-litigation matters in civil, employment, corporate, criminal, and family law, handled with thorough analysis and clear communication from the first consultation.</p>
     <div class="cta"><a class="btn btn-gold" href="#praktik">View Practice Areas</a><a class="btn btn-line" href="../kalkulator-hak-pekerja.html">Try the Severance Calculator</a></div>
   </div>
-  <figure class="hero-img"><img src="../img/hero-rfr.webp" width="1672" height="941" alt="RFR Law Office logo" fetchpriority="high"></figure>
+</div></section>
+
+<section class="news" aria-label="Latest"><div class="wrap">
+  <div class="head"><span>Latest</span><div class="ctrl"><button type="button" data-d="-1" aria-label="Previous">‹</button><button type="button" data-d="1" aria-label="Next">›</button></div></div>
+  <div class="track" id="track"><a class="ncard" href="../cek-peraturan-perusahaan.html"><span class="nt">New tool · Law 27/2026</span><h3>Company Regulation Check: does your company regulation comply with the new Employment Protection Law?</h3><span class="more">Learn more →</span></a><a class="ncard" href="../kalkulator-hak-pekerja.html"><span class="nt">Free tool</span><h3>Employee Rights Calculator: severance, final income tax, and minimum-wage shortfall</h3><span class="more">Learn more →</span></a><a class="ncard" href="../kalkulator-hak-pekerja.html#telaahSec"><span class="nt">Service</span><h3>Entitlement review with a calculation letter signed by an advocate</h3><span class="more">Learn more →</span></a><a class="ncard" href="../artikel-2.html"><span class="nt">Article · Employment</span><h3>Sued by an employee at the Industrial Relations Court: what should a company prepare? (in Bahasa Indonesia)</h3><span class="more">Learn more →</span></a><a class="ncard" href="../artikel-5.html"><span class="nt">Article · Employment</span><h3>Discrimination in recruitment: rejected for age or appearance, what are the legal options? (in Bahasa Indonesia)</h3><span class="more">Learn more →</span></a><a class="ncard" href="../company-profile.pdf"><span class="nt">Download · PDF</span><h3>Company Profile of Roy Fernando, S.H. &amp; Rekan Law Office (in Bahasa Indonesia)</h3><span class="more">Learn more →</span></a></div>
+  <div class="dots" id="dots"></div>
 </div></section>
 
 <section class="quick"><div class="wrap"><div class="qgrid"><a class="qcard" href="#praktik"><span class="qn">01</span><h3>Practice Areas</h3><p>Six areas of practice, from employment disputes to family law.</p><span class="more">Learn more →</span></a><a class="qcard" href="../company-profile.html"><span class="qn">02</span><h3>Firm Profile</h3><p>Background, vision and mission, and how we work (in Bahasa Indonesia).</p><span class="more">Learn more →</span></a><a class="qcard" href="#alat"><span class="qn">03</span><h3>Legal Tools</h3><p>Free severance calculator and company regulation check under Indonesian law.</p><span class="more">Learn more →</span></a><a class="qcard" href="#artikel"><span class="qn">04</span><h3>Insights</h3><p>Practice notes on legal issues for individuals and companies.</p><span class="more">Learn more →</span></a></div></div></section>
@@ -236,6 +252,18 @@ footer{background:#0a1426;color:rgba(255,255,255,.72);padding:64px 0 28px;font-s
 
 <script>
 document.getElementById('year').textContent=new Date().getFullYear();
+(function(){
+  var tr=document.getElementById('track'),dots=document.getElementById('dots');if(!tr)return;
+  var cards=[...tr.children],n=cards.length;
+  function per(){return Math.max(1,Math.round(tr.clientWidth/cards[0].getBoundingClientRect().width))}
+  function pages(){return Math.max(1,n-per()+1)}
+  function cur(){return Math.round(tr.scrollLeft/(cards[0].getBoundingClientRect().width+18))}
+  function go(i){var p=pages();i=(i+p)%p;tr.scrollTo({left:cards[i].offsetLeft-cards[0].offsetLeft,behavior:'smooth'})}
+  function draw(){var p=pages(),c=Math.min(cur(),p-1);dots.innerHTML='';for(var i=0;i<p;i++){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Slide '+(i+1));b.setAttribute('aria-current',i===c);(function(k){b.onclick=function(){go(k)}})(i);dots.appendChild(b)}}
+  tr.addEventListener('scroll',function(){clearTimeout(tr._t);tr._t=setTimeout(draw,80)});addEventListener('resize',draw);draw();
+  document.querySelectorAll('.ctrl button').forEach(function(b){b.onclick=function(){go(cur()+(+b.dataset.d))}});
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){var timer=setInterval(function(){if(!tr.matches(':hover'))go(cur()+1)},5000);tr.addEventListener('touchstart',function(){clearInterval(timer)},{passive:true})}
+})();
 (function(){
   var els=document.querySelectorAll('.reveal');
   if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
