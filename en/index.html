@@ -279,7 +279,7 @@ document.getElementById('year').textContent=new Date().getFullYear();
     if(!form.checkValidity()){st.textContent="Please complete your name, WhatsApp number, a valid email, the type of matter, and a brief description.";st.className='fstatus show err';form.reportValidity&&form.reportValidity();return;}
     var btn=form.querySelector('button[type=submit]'),o=btn.textContent;btn.textContent="Sending...";btn.disabled=true;st.className='fstatus';
     try{var r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(form)))});var d=await r.json();
-      if(!d.success)throw new Error(d.message||'x');st.textContent="Thank you. We have received your request and will follow up shortly.";st.className='fstatus show ok';form.reset();
+      if(!d.success)throw new Error(d.message||'x');st.textContent="Thank you. We have received your request and will follow up shortly.";st.className='fstatus show ok';form.reset();location.href='../terima-kasih.html?f=contact-en';
     }catch(err){st.textContent="Sorry, the form could not be sent. Please contact us directly on WhatsApp at +62 813-9999-9176.";st.className='fstatus show err';}
     finally{btn.textContent=o;btn.disabled=false;}
   });

@@ -692,7 +692,7 @@ $('tlForm').addEventListener('submit',async e=>{
   const orig=btn.textContent;btn.textContent='Mengirim...';btn.disabled=true;st.className='hint';st.textContent='';
   try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});const j=await r.json();
     if(!j.success)throw new Error(j.message||'gagal');
-    st.textContent='Terima kasih, permohonan telaah Anda sudah kami terima. Kami akan menghubungi Anda melalui WhatsApp atau email untuk menyampaikan biaya dan dokumen yang diperlukan.';st.className='hint ok';f.reset();$('tlSertakan').checked=true;
+    st.textContent='Terima kasih, permohonan telaah Anda sudah kami terima. Kami akan menghubungi Anda melalui WhatsApp atau email untuk menyampaikan biaya dan dokumen yang diperlukan.';st.className='hint ok';f.reset();$('tlSertakan').checked=true;location.href='terima-kasih.html?f=kalkulator';
   }catch(err){st.textContent='Maaf, pengiriman gagal. Silakan hubungi kami langsung melalui WhatsApp di 0813-9999-9176.';st.className='hint err';}
   finally{btn.textContent=orig;btn.disabled=false;}
 });
