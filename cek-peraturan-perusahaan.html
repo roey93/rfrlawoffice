@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Cek Peraturan Perusahaan","url":"https://rfrlawoffice.my.id/cek-peraturan-perusahaan.html","applicationCategory":"BusinessApplication","operatingSystem":"Web","inLanguage":"id","isAccessibleForFree":true,"description":"Cek mandiri apakah Peraturan Perusahaan, PKWT, dan praktik ketenagakerjaan di perusahaan Anda sudah sesuai UU No. 27 Tahun 2026 tentang Pelindungan Ketenagakerjaan.","author":{"@type":"Person","name":"Roy Fernando, S.H."}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Cek Peraturan Perusahaan","url":"https://rfrlawoffice.my.id/cek-peraturan-perusahaan.html","applicationCategory":"BusinessApplication","operatingSystem":"Web","inLanguage":"id","description":"Cek mandiri apakah Peraturan Perusahaan, PKWT, dan praktik ketenagakerjaan di perusahaan Anda sudah sesuai UU No. 27 Tahun 2026 tentang Pelindungan Ketenagakerjaan.","author":{"@type":"Person","name":"Roy Fernando, S.H."}}</script>
 <style>
 /* VOICE: tenang, teliti, seperti lembar kerja HRD yang rapi dan bisa dipertanggungjawabkan
    IDEA: slip perhitungan hak PHK, tiap baris menunjuk pasalnya
@@ -180,6 +180,13 @@ textarea{font:inherit;font-size:16px;color:var(--ink);border:1px solid var(--lin
 .cqf.hi{border-color:#b3261e}.cqf.hi b{color:#b3261e}.cqf.md{border-color:#c9a227}.cqf.md b{color:#8a6d00}.cqf.un{border-color:#6b7280}
 @media(min-width:901px){#cqList{max-height:52vh;overflow:auto;padding-right:4px}}
 @media(max-width:900px){main .slip{order:0}}
+.mnav{display:none}
+@media(max-width:920px){.mnav{display:block;position:relative;margin-left:auto;margin-right:8px}
+.mnav summary{list-style:none;min-height:44px;display:flex;align-items:center;padding:0 14px;border:1px solid rgba(201,162,39,.45);cursor:pointer;font-size:14px;font-weight:600;background:#fff;color:#16264a}
+.mnav summary::-webkit-details-marker{display:none}
+.mnav div{position:absolute;right:0;top:52px;background:#fff;border:1px solid rgba(201,162,39,.45);padding:8px 0;min-width:220px;z-index:60;box-shadow:0 8px 24px rgba(14,27,51,.12)}
+.mnav a{display:block;padding:12px 18px;font-size:15px;color:#16264a;text-decoration:none}}
+@media(max-width:520px){.sx-cta{display:none}.sx-brand span{font-size:17px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -198,6 +205,14 @@ textarea{font:inherit;font-size:16px;color:var(--ink);border:1px solid var(--lin
       <a href="company-profile.html">Company Profile</a>
       <a href="index.html#kontak">Kontak</a>
     </div>
+    <details class="mnav"><summary aria-label="Menu">Menu</summary><div>
+      <a href="index.html#tentang">Tentang</a>
+      <a href="index.html#praktik">Bidang Praktik</a>
+      <a href="index.html#artikel">Artikel</a>
+      <a href="kalkulator-hak-pekerja.html" class="active">Kalkulator</a>
+      <a href="company-profile.html">Company Profile</a>
+      <a href="index.html#kontak">Kontak</a>
+    </div></details>
     <a class="sx-cta" href="index.html#kontak">Kontak</a>
   </nav>
 </header>
