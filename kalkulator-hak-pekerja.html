@@ -450,7 +450,8 @@ textarea{font:inherit;font-size:16px;color:var(--ink);border:1px solid var(--lin
         <label>Anda sebagai<select name="peran"><option>Pekerja</option><option>HRD / perwakilan perusahaan</option><option>Pemilik usaha</option><option>Lainnya</option></select></label>
       </div>
       <label>Gambaran singkat perkara<textarea name="uraian" rows="4" required placeholder="Misalnya: di-PHK pada 15 Januari 2026, perusahaan menawarkan Rp40 juta. Mohon jangan mencantumkan data yang sangat sensitif."></textarea></label>
-      <label class="chk"><input type="checkbox" id="tlSertakan" checked> <span>Sertakan rincian perhitungan dari kalkulator di atas</span></label>
+      <label class="chk"><input type="checkbox" id="tlSertakan"> <span>Sertakan rincian perhitungan dari kalkulator di atas (opsional; rincian akan dikirim bersama formulir)</span></label>
+      <label class="chk" style="margin:12px 0"><input type="checkbox" name="persetujuan_privasi" value="Ya" required> <span>Saya telah membaca <a href="kebijakan-privasi.html" target="_blank" rel="noopener">Kebijakan Privasi</a> dan menyetujui penggunaan data yang saya kirim untuk menanggapi permohonan ini.</span></label>
       <button type="submit" class="btn" style="margin-top:4px">Kirim permohonan telaah</button>
       <p class="hint" id="tlStatus" role="status" style="margin:6px 0 0"></p>
     </form>
@@ -469,7 +470,7 @@ textarea{font:inherit;font-size:16px;color:var(--ink);border:1px solid var(--lin
   <div class="sx-wrap">
     <span>&copy; <span id="year"></span> <strong>Roy Fernando, S.H. &amp; Rekan</strong></span>
   </div>
-<p class="privasi" style="max-width:1100px;margin:14px auto 0;padding:0 16px;font-size:12px;line-height:1.5;opacity:.75;text-align:center">Situs ini memakai Google Analytics dan Cloudflare Web Analytics, termasuk cookie, untuk statistik kunjungan dan pengukuran iklan. Data kunjungan diproses oleh penyedia layanan tersebut.</p>
+<p class="privasi" style="max-width:1100px;margin:14px auto 0;padding:0 16px;font-size:12px;line-height:1.5;opacity:.75;text-align:center">Situs ini menggunakan Google Analytics dan Cloudflare Web Analytics untuk statistik penggunaan. <a href="kebijakan-privasi.html">Kebijakan Privasi</a>.</p>
 </footer>
 <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
 <script>
@@ -549,7 +550,7 @@ function rezimAktif(){
   if(st.rezim!=='auto')return [st.rezim,'Dipilih manual'];
   if($('gugatan').checked)return ['lama','Gugatan didaftarkan sebelum UU 27/2026 berlaku (Pasal 300)'];
   const t=$('tAkhir').value;
-  if(t&&t<BERLAKU)return ['lama','Tanggal PHK sebelum 28 Oktober 2026'];
+  if(t&&t<BERLAKU)return ['lama','Tanggal PHK sebelum 28 Oktober 2026 — asumsi sementara; periksa tanggal pendaftaran gugatan'];
   return ['baru','Tanggal PHK sejak 28 Oktober 2026'];
 }
 let lastRezim='';
@@ -580,6 +581,7 @@ function calc(){
   $('rowBulanan').classList.toggle('hide',s!=='bulanan');$('rowHarian').classList.toggle('hide',s!=='harian');$('rowSatuan').classList.toggle('hide',s!=='satuan');
   $('chip').textContent=SRC[rz];
   rows=[];notes=[];
+  if(st.rezim==='auto'&&$('tAkhir').value&&$('tAkhir').value<BERLAKU&&!$('gugatan').checked){notes.push(['warn','Rezim lama ditampilkan sebagai asumsi sementara karena tanggal PHK sebelum 28 Oktober 2026. Jika gugatan PHI didaftarkan pada atau setelah tanggal tersebut, atau belum didaftarkan, penerapan ketentuan peralihan perlu dianalisis berdasarkan tanggal PHK, tanggal pendaftaran gugatan, dan status perkara. Jangan gunakan hasil ini sebagai kesimpulan hukum final; pilih rezim secara manual setelah menelaah dokumen dan ketentuan peralihan.']);}
   const mk=masaKerja($('tMulai').value,$('tAkhir').value);
   const {u,ket}=upah();
   if(!mk){$('mk').innerHTML='';$('items').innerHTML='';$('total').textContent='Rp0';$('notes').innerHTML='<div class="note">Periksa tanggal: tanggal berakhir harus sesudah tanggal mulai bekerja.</div>';return;}
