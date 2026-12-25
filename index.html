@@ -333,5 +333,47 @@ document.getElementById('year').textContent=new Date().getFullYear();
   }
 })();
 </script>
+<!-- RFR lead-intent analytics: records contact intent only; never sends message text or personal data. -->
+<script>
+(function () {
+  if (typeof gtag !== 'function') return;
+  var servicePaths = {
+    'layanan-perusahaan-hr.html': 'perusahaan-hr',
+    'layanan-umkm-bisnis.html': 'umkm-bisnis',
+    'layanan-perorangan.html': 'perorangan'
+  };
+  function send(name, params) {
+    try { gtag('event', name, params); } catch (err) {}
+  }
+  document.addEventListener('click', function (event) {
+    var link = event.target.closest && event.target.closest('a[href]');
+    if (!link) return;
+    var href = link.getAttribute('href') || '';
+    var segment = link.dataset.leadSegment || 'umum';
+    var locationName = link.closest('.wa-float') ? 'floating'
+      : link.closest('header') ? 'header'
+      : link.closest('.hero') ? 'hero'
+      : link.closest('.cta-panel') ? 'final_cta' : 'content';
+    var channel = /^https:\/\/(?:wa\.me|api\.whatsapp\.com)\//i.test(href) ? 'whatsapp'
+      : /^tel:/i.test(href) ? 'telepon' : null;
+    if (channel) {
+      send('contact_click', {
+        contact_channel: channel,
+        lead_segment: segment,
+        cta_location: locationName,
+        page_path: location.pathname
+      });
+      return;
+    }
+    var target = href.split(/[?#]/)[0].split('/').pop();
+    if (servicePaths[target]) {
+      send('service_path_select', {
+        service_segment: servicePaths[target],
+        page_path: location.pathname
+      });
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>
