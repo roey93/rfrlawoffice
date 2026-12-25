@@ -24,4 +24,46 @@
 <section><div class="wrap"><div class="section-head"><span class="eyebrow">Pertanyaan Umum</span><h2>Hal yang sering ditanyakan pelaku usaha</h2></div><div class="faq"><h3>Apakah bisa hanya mereview satu kontrak?</h3><p>Bisa. Ruang lingkup dapat dibatasi pada satu dokumen atau transaksi, dengan hasil review dan batasan pekerjaan yang disepakati.</p></div><div class="faq"><h3>Apakah RFR menyediakan template perjanjian?</h3><p>Template dan produk digital tertentu tersedia melalui kanal produk digital RFR. Untuk transaksi yang memiliki risiko atau kondisi khusus, penyesuaian dokumen perlu dipertimbangkan.</p></div><div class="faq"><h3>Apakah hasil sengketa dapat dijamin?</h3><p>Tidak ada hasil sengketa yang dapat dijamin. Analisis dan strategi disusun berdasarkan fakta, bukti, hukum yang berlaku, serta perkembangan proses.</p></div></div></section>
 <section><div class="wrap"><div class="cta-panel"><div><h2>Ingin memastikan kontrak sebelum ditandatangani?</h2><p>Kirim gambaran umum kebutuhan Anda. Kami akan membantu menentukan dokumen dan informasi awal yang relevan.</p></div><a class="btn primary" data-lead-segment="umkm-bisnis" href="https://wa.me/6281399999176?text=Halo%20RFR%20Law%20Office%2C%20saya%20ingin%20membahas%20review%20atau%20penyusunan%20kontrak%20bisnis.">Hubungi via WhatsApp</a></div><p class="note">Informasi pada halaman ini bersifat umum dan bukan nasihat hukum untuk kasus tertentu. Jangan kirimkan dokumen rahasia atau data sensitif melalui pesan awal. Pengiriman pesan tidak otomatis membentuk hubungan advokat-klien.</p></div></section></main>
 <footer><div class="wrap foot"><span>© <span id="year"></span> Roy Fernando, S.H. &amp; Rekan Law Office</span><span><a href="index.html">Beranda</a> · <a href="kontak.html">Kontak</a> · <a href="praktik-korporasi.html">Hukum Korporasi</a></span></div></footer>
-<script>document.getElementById('year').textContent=new Date().getFullYear();document.addEventListener('click',function(e){var a=e.target.closest('a[data-lead-segment]');if(a&&typeof gtag==='function')gtag('event','klik_konsultasi_segment',{'segmen':a.dataset.leadSegment,'halaman':location.pathname});});</script></body></html>
+<script>document.getElementById('year').textContent=new Date().getFullYear();document.addEventListener('click',function(e){var a=e.target.closest('a[data-lead-segment]');if(a&&typeof gtag==='function')gtag('event','klik_konsultasi_segment',{'segmen':a.dataset.leadSegment,'halaman':location.pathname});});</script><!-- RFR lead-intent analytics: records contact intent only; never sends message text or personal data. -->
+<script>
+(function () {
+  if (typeof gtag !== 'function') return;
+  var servicePaths = {
+    'layanan-perusahaan-hr.html': 'perusahaan-hr',
+    'layanan-umkm-bisnis.html': 'umkm-bisnis',
+    'layanan-perorangan.html': 'perorangan'
+  };
+  function send(name, params) {
+    try { gtag('event', name, params); } catch (err) {}
+  }
+  document.addEventListener('click', function (event) {
+    var link = event.target.closest && event.target.closest('a[href]');
+    if (!link) return;
+    var href = link.getAttribute('href') || '';
+    var segment = link.dataset.leadSegment || servicePaths[location.pathname.split('/').pop()] || 'umum';
+    var position = link.closest('.wa-float') ? 'floating'
+      : link.closest('header') ? 'header'
+      : link.closest('.hero') ? 'hero'
+      : link.closest('.cta-panel') ? 'final_cta' : 'content';
+    var channel = /^https:\/\/(?:wa\.me|api\.whatsapp\.com)\//i.test(href) ? 'whatsapp'
+      : /^tel:/i.test(href) ? 'telepon' : null;
+    if (channel) {
+      send('contact_click', {
+        contact_channel: channel,
+        lead_segment: segment,
+        cta_location: position,
+        page_path: location.pathname
+      });
+      return;
+    }
+    var target = href.split(/[?#]/)[0].split('/').pop();
+    if (servicePaths[target]) {
+      send('service_path_select', {
+        service_segment: servicePaths[target],
+        page_path: location.pathname
+      });
+    }
+  }, true);
+})();
+</script>
+</body></html>
