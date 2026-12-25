@@ -30,4 +30,46 @@ section{padding:62px 0}.section-head{max-width:720px;margin-bottom:28px}.section
 <section><div class="wrap"><div class="section-head"><span class="eyebrow">Pertanyaan Umum</span><h2>Sebelum memulai konsultasi</h2></div><div class="faq"><h3>Apakah layanan hanya untuk perusahaan besar?</h3><p>Tidak. Kebutuhan dapat berasal dari perusahaan yang sedang bertumbuh, UMKM dengan tenaga kerja, maupun organisasi yang membutuhkan peninjauan dokumen tertentu.</p></div><div class="faq"><h3>Dokumen apa yang perlu disiapkan?</h3><p>Mulailah dengan ringkasan masalah, jenis hubungan kerja atau kontrak yang relevan, serta tenggat penting. Dokumen lengkap dapat diminta setelah kebutuhan dan kanal pengiriman disepakati.</p></div><div class="faq"><h3>Apakah konsultasi awal otomatis menunjuk advokat?</h3><p>Tidak. Hubungan advokat-klien baru terbentuk setelah pemeriksaan konflik kepentingan, kesepakatan ruang lingkup dan biaya, serta penerimaan kuasa atau penugasan secara terpisah.</p></div></div></section>
 <section><div class="wrap"><div class="cta-panel"><div><h2>Perlu meninjau risiko hukum perusahaan?</h2><p>Ceritakan kebutuhan secara umum. Kami akan membantu memetakan langkah awal dan informasi yang perlu disiapkan.</p></div><a class="btn primary" data-lead-segment="perusahaan-hr" href="https://wa.me/6281399999176?text=Halo%20RFR%20Law%20Office%2C%20saya%20ingin%20menjadwalkan%20konsultasi%20perusahaan%20dan%20HR.">Hubungi via WhatsApp</a></div><p class="note">Informasi pada halaman ini bersifat umum, bukan pendapat hukum untuk perkara tertentu, dan tidak menjamin hasil tertentu. Mohon jangan mengirimkan data rahasia atau dokumen sensitif melalui pesan awal.</p></div></section></main>
 <footer><div class="wrap foot"><span>© <span id="year"></span> Roy Fernando, S.H. &amp; Rekan Law Office</span><span><a href="index.html">Beranda</a> · <a href="kontak.html">Kontak</a> · <a href="praktik-ketenagakerjaan.html">Ketenagakerjaan</a></span></div></footer>
-<script>document.getElementById('year').textContent=new Date().getFullYear();document.addEventListener('click',function(e){var a=e.target.closest('a[data-lead-segment]');if(a&&typeof gtag==='function')gtag('event','klik_konsultasi_segment',{'segmen':a.dataset.leadSegment,'halaman':location.pathname});});</script></body></html>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script><!-- RFR lead-intent analytics: records contact intent only; never sends message text or personal data. -->
+<script>
+(function () {
+  if (typeof gtag !== 'function') return;
+  var servicePaths = {
+    'layanan-perusahaan-hr.html': 'perusahaan-hr',
+    'layanan-umkm-bisnis.html': 'umkm-bisnis',
+    'layanan-perorangan.html': 'perorangan'
+  };
+  function send(name, params) {
+    try { gtag('event', name, params); } catch (err) {}
+  }
+  document.addEventListener('click', function (event) {
+    var link = event.target.closest && event.target.closest('a[href]');
+    if (!link) return;
+    var href = link.getAttribute('href') || '';
+    var segment = link.dataset.leadSegment || 'umum';
+    var locationName = link.closest('.wa-float') ? 'floating'
+      : link.closest('header') ? 'header'
+      : link.closest('.hero') ? 'hero'
+      : link.closest('.cta-panel') ? 'final_cta' : 'content';
+    var channel = /^https:\/\/(?:wa\.me|api\.whatsapp\.com)\//i.test(href) ? 'whatsapp'
+      : /^tel:/i.test(href) ? 'telepon' : null;
+    if (channel) {
+      send('contact_click', {
+        contact_channel: channel,
+        lead_segment: segment,
+        cta_location: locationName,
+        page_path: location.pathname
+      });
+      return;
+    }
+    var target = href.split(/[?#]/)[0].split('/').pop();
+    if (servicePaths[target]) {
+      send('service_path_select', {
+        service_segment: servicePaths[target],
+        page_path: location.pathname
+      });
+    }
+  }, true);
+})();
+</script>
+</body></html>
