@@ -398,7 +398,7 @@ function render(){
   if(A.pp0==='tidak')h+='<div class="cqf un"><b>Catatan cakupan.</b> Berdasarkan jawaban Anda, perusahaan mempekerjakan kurang dari 10 orang. Kewajiban PP berdasarkan ambang 10 pekerja tidak dinilai sebagai temuan pada alat bantu ini. Kewajiban ketenagakerjaan lain tetap perlu dipenuhi.</div>';
   if(ppThreshold&&A.ppK==='ya')h+='<div class="cqf un"><b>Catatan instrumen.</b> Perusahaan menyatakan memiliki PKB yang berlaku. Butir khusus PP tidak diterapkan karena PKB yang berlaku menjadi pengecualian atas kewajiban membuat PP. Pastikan PKB benar-benar berlaku dan telah memenuhi ketentuan yang relevan.</div>';
   if(!A.pp0||A.pp0==='tahu')h+='<div class="cqf un"><b>Ambang pekerja belum dipastikan.</b> Penilaian kewajiban PP/PKB belum dapat disimpulkan sebelum jumlah pekerja dijawab.</div>';
-  if(ppThreshold&&!A.ppK)h+='<div class="cqf un"><b>Status PKB belum dipastikan.</b> Tentukan terlebih dahulu apakah perusahaan memiliki PKB yang berlaku sebelum menilai kewajiban PP.</div>;
+  if(ppThreshold&&!A.ppK)h+='<div class="cqf un"><b>Status PKB belum dipastikan.</b> Tentukan terlebih dahulu apakah perusahaan memiliki PKB yang berlaku sebelum menilai kewajiban PP.</div>';
   if(ppThreshold&&A.ppK==='tidak'&&!A.pp1)h+='<div class="cqf un"><b>Status PP belum dipastikan.</b> Jawab apakah perusahaan memiliki PP yang berlaku/disahkan.';
   if(answered===N&&hit.length)h+='<div class="note">PP yang bertentangan dengan peraturan perundang-undangan tidak memenuhi syarat Pasal 179 ayat (2), berisiko tidak disahkan, dan melemahkan posisi perusahaan bila terjadi perselisihan di PHI.</div>';
   $('cqList').innerHTML=h;
