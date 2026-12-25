@@ -302,7 +302,7 @@
     <h2>Roy Fernando, S.H. &amp; Rekan Law Office</h2>
     <p><strong>Alamat</strong><br>Jl. Tawakal Raya No.23, Tomang, Grogol Petamburan, Jakarta Barat</p>
     <p><strong>Jam kerja</strong><br>08.00–20.00 WIB</p>
-    <p><strong>Telepon / WhatsApp</strong><br><a href="https://wa.me/6281399999176" target="_blank" rel="noopener">0813-9999-9176</a></p>
+    <p><strong>Telepon / WhatsApp</strong><br><a href="https://wa.me/6281399999176" target="_blank" rel="noopener">0813-9999-9176</a><br><a href="tel:+6281399999176">Telepon langsung</a></p>
     <p><strong>Email</strong><br><a href="mailto:royfernando78@gmail.com">royfernando78@gmail.com</a></p>
     <p><strong>Wilayah layanan</strong><br>Seluruh Indonesia</p>
     <div style="margin:28px 0;border:1px solid rgba(201,162,39,.45)"><iframe title="Peta lokasi kantor Roy Fernando, S.H. &amp; Rekan" src="https://www.google.com/maps?q=Jl.+Tawakal+Raya+No.23%2C+Tomang%2C+Grogol+Petamburan%2C+Jakarta+Barat&amp;output=embed" width="100%" height="380" style="border:0;display:block" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
@@ -333,5 +333,23 @@
 </a>
 
 <!-- Cloudflare Web Analytics --><script defer type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b6eda4c4c6e24f0f9945bb39ca3d9129"}'></script><!-- End Cloudflare Web Analytics -->
+<!-- Pelacakan klik WhatsApp, telepon, dan kirim formulir (GA4) -->
+<script>
+(function(){
+  if (typeof gtag !== 'function') return;
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    var h = a.getAttribute('href');
+    var nama = /^https:\/\/(wa\.me|api\.whatsapp\.com)\//.test(h) ? 'klik_whatsapp' : /^tel:/.test(h) ? 'klik_telepon' : null;
+    if (nama) gtag('event', nama, {halaman: location.pathname, posisi: a.classList.contains('wa-float') ? 'tombol_melayang' : 'halaman'});
+  }, true);
+  var f = /terima-kasih/.test(location.pathname) && new URLSearchParams(location.search).get('f');
+  if (f) {
+    try { if (sessionStorage.getItem('lead') === f) return; sessionStorage.setItem('lead', f); } catch (err) {}
+    gtag('event', 'generate_lead', {formulir: f});
+  }
+})();
+</script>
 </body>
 </html>

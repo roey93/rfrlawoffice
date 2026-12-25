@@ -439,5 +439,23 @@
   <span class="wa-label">Kontak via WhatsApp</span>
 </a>
 <!-- Cloudflare Web Analytics --><script defer type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b6eda4c4c6e24f0f9945bb39ca3d9129"}'></script><!-- End Cloudflare Web Analytics -->
+<!-- Pelacakan klik WhatsApp, telepon, dan kirim formulir (GA4) -->
+<script>
+(function(){
+  if (typeof gtag !== 'function') return;
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    var h = a.getAttribute('href');
+    var nama = /^https:\/\/(wa\.me|api\.whatsapp\.com)\//.test(h) ? 'klik_whatsapp' : /^tel:/.test(h) ? 'klik_telepon' : null;
+    if (nama) gtag('event', nama, {halaman: location.pathname, posisi: a.classList.contains('wa-float') ? 'tombol_melayang' : 'halaman'});
+  }, true);
+  var f = /terima-kasih/.test(location.pathname) && new URLSearchParams(location.search).get('f');
+  if (f) {
+    try { if (sessionStorage.getItem('lead') === f) return; sessionStorage.setItem('lead', f); } catch (err) {}
+    gtag('event', 'generate_lead', {formulir: f});
+  }
+})();
+</script>
 </body>
 </html>
