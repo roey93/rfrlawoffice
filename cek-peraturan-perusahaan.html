@@ -383,6 +383,7 @@ function render(){
     return true;
   });
   const N=active.length;
+  document.querySelectorAll('.cqi').forEach(el=>{el.style.display=active.some(q=>q[0]===el.dataset.id)?'':'none';});
   const answered=active.filter(q=>A[q[0]]).length;
   const hit=active.filter(q=>q[2]!=='__none__'&&A[q[0]]===q[2]),unk=active.filter(q=>A[q[0]]==='tahu');
   const hi=hit.filter(q=>q[3]==='tinggi'),md=hit.filter(q=>q[3]==='sedang');
