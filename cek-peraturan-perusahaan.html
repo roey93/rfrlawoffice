@@ -399,7 +399,7 @@ function render(){
   if(ppThreshold&&A.ppK==='ya')h+='<div class="cqf un"><b>Catatan instrumen.</b> Perusahaan menyatakan memiliki PKB yang berlaku. Butir khusus PP tidak diterapkan karena PKB yang berlaku menjadi pengecualian atas kewajiban membuat PP. Pastikan PKB benar-benar berlaku dan telah memenuhi ketentuan yang relevan.</div>';
   if(!A.pp0||A.pp0==='tahu')h+='<div class="cqf un"><b>Ambang pekerja belum dipastikan.</b> Penilaian kewajiban PP/PKB belum dapat disimpulkan sebelum jumlah pekerja dijawab.</div>';
   if(ppThreshold&&!A.ppK)h+='<div class="cqf un"><b>Status PKB belum dipastikan.</b> Tentukan terlebih dahulu apakah perusahaan memiliki PKB yang berlaku sebelum menilai kewajiban PP.</div>';
-  if(ppThreshold&&A.ppK==='tidak'&&!A.pp1)h+='<div class="cqf un"><b>Status PP belum dipastikan.</b> Jawab apakah perusahaan memiliki PP yang berlaku/disahkan.';
+  if(ppThreshold&&A.ppK==='tidak'&&!A.pp1)h+='<div class="cqf un"><b>Status PP belum dipastikan.</b> Jawab apakah perusahaan memiliki PP yang berlaku/disahkan.</div>';
   if(answered===N&&hit.length)h+='<div class="note">PP yang bertentangan dengan peraturan perundang-undangan tidak memenuhi syarat Pasal 179 ayat (2), berisiko tidak disahkan, dan melemahkan posisi perusahaan bila terjadi perselisihan di PHI.</div>';
   $('cqList').innerHTML=h;
   text=`HASIL CEK PERATURAN PERUSAHAAN (UU 27/2026)\nTerjawab: ${answered} dari ${N} pertanyaan\nRisiko tinggi: ${hi.length} · Risiko sedang: ${md.length} · Perlu dipastikan: ${unk.length}\n\n`+hi.concat(md).map(q=>`- [${q[3].toUpperCase()}] ${q[4]} (${q[5]})`).join('\n')+(unk.length?`\n\nPerlu dipastikan:\n`+unk.map(q=>`- ${q[1]}`).join('\n'):'')+'\n\n—\nCek Peraturan Perusahaan · rfrlawoffice.my.id';
