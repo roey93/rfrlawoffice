@@ -310,7 +310,8 @@ textarea{font:inherit;font-size:16px;color:var(--ink);border:1px solid var(--lin
       </div>
       <label>Kebutuhan<select name="kebutuhan"><option>Telaah PP yang sudah ada</option><option>Penyusunan PP baru</option><option>Telaah perjanjian kerja (PKWT/PKWTT)</option><option>Pendampingan perundingan PKB</option><option>Belum tahu, perlu diskusi</option></select></label>
       <label>Catatan (opsional)<textarea name="catatan" rows="3" placeholder="Misalnya: PP kami disahkan 2023 dan akan habis masa berlakunya tahun depan."></textarea></label>
-      <label class="chk"><input type="checkbox" id="tlSertakan" checked> <span>Sertakan hasil cek di atas</span></label>
+      <label class="chk"><input type="checkbox" id="tlSertakan"> <span>Sertakan hasil cek di atas (opsional; jawaban akan dikirim bersama formulir)</span></label>
+      <label class="chk" style="margin:12px 0"><input type="checkbox" name="persetujuan_privasi" value="Ya" required> <span>Saya telah membaca <a href="kebijakan-privasi.html" target="_blank" rel="noopener">Kebijakan Privasi</a> dan menyetujui penggunaan data yang saya kirim untuk menanggapi permohonan ini.</span></label>
       <button type="submit" class="btn" style="margin-top:4px">Kirim permohonan</button>
       <p class="hint" id="tlStatus" role="status" style="margin:6px 0 0"></p>
     </form>
@@ -329,7 +330,7 @@ textarea{font:inherit;font-size:16px;color:var(--ink);border:1px solid var(--lin
   <div class="sx-wrap">
     <span>&copy; <span id="year"></span> <strong>Roy Fernando, S.H. &amp; Rekan</strong></span>
   </div>
-<p class="privasi" style="max-width:1100px;margin:14px auto 0;padding:0 16px;font-size:12px;line-height:1.5;opacity:.75;text-align:center">Situs ini memakai Google Analytics dan Cloudflare Web Analytics, termasuk cookie, untuk statistik kunjungan dan pengukuran iklan. Data kunjungan diproses oleh penyedia layanan tersebut.</p>
+<p class="privasi" style="max-width:1100px;margin:14px auto 0;padding:0 16px;font-size:12px;line-height:1.5;opacity:.75;text-align:center">Situs ini menggunakan Google Analytics dan Cloudflare Web Analytics untuk statistik penggunaan. <a href="kebijakan-privasi.html">Kebijakan Privasi</a>.</p>
 </footer>
 <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
 <script>
@@ -337,7 +338,8 @@ textarea{font:inherit;font-size:16px;color:var(--ink);border:1px solid var(--lin
 const $=id=>document.getElementById(id);
 const Q=[
  ['Status dan prosedur PP',[
-  ['pp1','Perusahaan mempekerjakan 10 orang atau lebih dan sudah memiliki PP atau PKB yang disahkan?','tidak','tinggi','Pengusaha dengan sedikitnya 10 pekerja wajib membuat PP, kecuali sudah memiliki PKB. Pelanggarannya dikenai sanksi administratif sampai pembatasan kegiatan usaha.','Pasal 175 dan 176'],
+  ['pp0','Perusahaan mempekerjakan 10 orang atau lebih?','__none__','info','Pertanyaan kewajiban memiliki PP pada butir berikut hanya ditampilkan jika perusahaan mempekerjakan sedikitnya 10 orang.','Ambang kewajiban PP'],
+  ['pp1','Jika perusahaan mempekerjakan 10 orang atau lebih, apakah sudah memiliki PP atau PKB yang berlaku/disahkan?','tidak','tinggi','Pengusaha dengan sedikitnya 10 pekerja wajib membuat PP, kecuali sudah memiliki PKB. Pelanggarannya dikenai sanksi administratif sampai pembatasan kegiatan usaha.','Pasal 175 dan 176'],
   ['pp2','PP yang berlaku saat ini disahkan kurang dari 2 tahun yang lalu?','tidak','tinggi','Masa berlaku PP paling lama 2 tahun dan wajib diperbarui. Perusahaan yang tidak memperbarui dikenai sanksi administratif.','Pasal 179 ayat (3) dan Pasal 180'],
   ['pp3','Saat menyusun PP, perusahaan meminta masukan perwakilan pekerja atau serikat pekerja, dan buktinya tersimpan?','tidak','sedang','Perusahaan wajib meminta pendapat dan masukan perwakilan pekerja atau pengurus serikat dalam pembuatan PP. Tanpa bukti, PP rawan dipersoalkan.','Pasal 178'],
   ['pp4','Naskah PP sudah dijelaskan dan salinannya dibagikan kepada pekerja, dalam bentuk cetak atau elektronik?','tidak','sedang','Pengusaha wajib memberitahukan, menjelaskan, dan membagikan salinan naskah PP beserta perubahannya kepada pekerja.','Pasal 183'],
@@ -362,14 +364,18 @@ const Q=[
   ['wk4','Ada pekerja yang upah pokok ditambah tunjangan tetapnya di bawah upah minimum yang berlaku?','ya','tinggi','Pengusaha dilarang membayar upah lebih rendah dari upah minimum, dan pelanggarannya diancam pidana. Pengecualian hanya untuk usaha mikro dan kecil atau berdasarkan penetapan perkecualian.','Pasal 140 ayat (5) dan Pasal 288'],
   ['wk5','Perusahaan sudah merencanakan penyediaan dana cadangan pesangon?','tidak','sedang','Pengusaha selain usaha mikro dan kecil wajib menyediakan dana cadangan pesangon yang dikelola lembaga pemerintah. Rinciannya menunggu Peraturan Pemerintah, tetapi kebutuhan dananya sebaiknya mulai dihitung.','Pasal 253']]]
 ];
-const ALL=Q.flatMap(s=>s[1]);const N=ALL.length;
+const ALL=Q.flatMap(s=>s[1]);
 let A={};try{A=JSON.parse(localStorage.getItem('cekPP')||'{}')||{}}catch(e){}
 $('cq').innerHTML=Q.map((s,si)=>`<fieldset><legend>${si+1}. ${s[0]}</legend>`+s[1].map(q=>`<div class="cqi" data-id="${q[0]}"><p class="cqq">${q[1]}</p><div class="seg" role="group" aria-label="Jawaban">${['ya','tidak','tahu'].map(v=>`<button type="button" data-v="${v}" aria-pressed="false">${v==='ya'?'Ya':v==='tidak'?'Tidak':'Tidak tahu'}</button>`).join('')}</div></div>`).join('')+`</fieldset>`).join('');
 let text='';
 function render(){
+  const ppThreshold=A.pp0==='ya';
+  const ppQuestion=document.querySelector('.cqi[data-id="pp1"]');if(ppQuestion)ppQuestion.style.display=ppThreshold?'':'none';
   document.querySelectorAll('.cqi').forEach(el=>{const v=A[el.dataset.id];el.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===v)));});
-  const answered=ALL.filter(q=>A[q[0]]).length;
-  const hit=ALL.filter(q=>A[q[0]]===q[2]),unk=ALL.filter(q=>A[q[0]]==='tahu');
+  const active=ALL.filter(q=>q[0]!=='pp1'||ppThreshold);
+  const N=active.length;
+  const answered=active.filter(q=>A[q[0]]).length;
+  const hit=active.filter(q=>q[2]!=='__none__'&&A[q[0]]===q[2]),unk=active.filter(q=>A[q[0]]==='tahu');
   const hi=hit.filter(q=>q[3]==='tinggi'),md=hit.filter(q=>q[3]==='sedang');
   $('cqScore').textContent=answered<N?`${answered} / ${N}`:(hit.length?`${hit.length} temuan`:'Tidak ada temuan');
   $('cqSub').textContent=answered<N?'pertanyaan terjawab':(hit.length?'hal yang perlu ditinjau':'berdasarkan jawaban Anda');
@@ -379,6 +385,8 @@ function render(){
   if(unk.length)h+=`<div class="cqf un"><b>Perlu dipastikan.</b> ${unk.length} hal belum diketahui jawabannya: ${unk.map(q=>q[5]).join('; ')}.</div>`;
   if(answered&&!h)h='<p class="hint">Belum ada temuan dari jawaban sejauh ini.</p>';
   if(!answered)h='<p class="hint">Mulai jawab pertanyaan di sebelah kiri. Temuan akan muncul di sini.</p>';
+  if(A.pp0==='tidak')h+='<div class="cqf un"><b>Catatan cakupan.</b> Berdasarkan jawaban Anda, perusahaan mempekerjakan kurang dari 10 orang. Butir kewajiban membuat PP tidak dinilai sebagai temuan pada alat bantu ini. Kewajiban ketenagakerjaan lain tetap perlu dipenuhi.</div>';
+  if(!A.pp0||A.pp0==='tahu')h+='<div class="cqf un"><b>Ambang pekerja belum dipastikan.</b> Penilaian kewajiban PP belum dapat disimpulkan sebelum jumlah pekerja dijawab.</div>';
   if(answered===N&&hit.length)h+='<div class="note">PP yang bertentangan dengan peraturan perundang-undangan tidak memenuhi syarat Pasal 179 ayat (2), berisiko tidak disahkan, dan melemahkan posisi perusahaan bila terjadi perselisihan di PHI.</div>';
   $('cqList').innerHTML=h;
   text=`HASIL CEK PERATURAN PERUSAHAAN (UU 27/2026)\nTerjawab: ${answered} dari ${N} pertanyaan\nRisiko tinggi: ${hi.length} · Risiko sedang: ${md.length} · Perlu dipastikan: ${unk.length}\n\n`+hi.concat(md).map(q=>`- [${q[3].toUpperCase()}] ${q[4]} (${q[5]})`).join('\n')+(unk.length?`\n\nPerlu dipastikan:\n`+unk.map(q=>`- ${q[1]}`).join('\n'):'')+'\n\n—\nCek Peraturan Perusahaan · rfrlawoffice.my.id';
