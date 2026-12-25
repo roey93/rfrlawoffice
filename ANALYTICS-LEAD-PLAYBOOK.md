@@ -13,13 +13,16 @@ Nilai segmen: `perusahaan-hr`, `umkm-bisnis`, `perorangan`, atau `umum`.
 Nilai kanal: `whatsapp` atau `telepon`.
 Nilai lokasi CTA: `header`, `hero`, `final_cta`, `floating`, atau `content`.
 
+### Kompatibilitas dengan event lama
+Homepage masih memiliki pelacakan lama `klik_whatsapp` dan `klik_telepon`. Pada klik kontak di homepage, event lama dan event baru `contact_click` dapat sama-sama terkirim. Ini bukan dua prospek yang berbeda. Gunakan `contact_click` sebagai metrik utama untuk laporan baru; jangan menjumlahkannya dengan event lama. Event lama dipertahankan sementara agar laporan historis tidak terputus. Halaman layanan baru memakai event `contact_click` dan tidak memasang ulang event lama tersebut.
+
 ## Konfigurasi GA4
 1. Pastikan Measurement ID `G-DMYZGP65DR` adalah properti GA4 RFR yang benar dan akses pengelolaannya berada pada pihak yang berwenang.
 2. Di GA4 Admin → Events, pastikan `contact_click` dan `service_path_select` muncul setelah ada interaksi nyata. Event baru dapat membutuhkan waktu untuk terlihat pada laporan standar; gunakan Realtime/DebugView untuk QA.
-3. Tandai `contact_click` sebagai key event bila definisi bisnis RFR menganggap klik kontak sebagai indikator prospek. Jangan tandai `service_path_select` sebagai konversi utama.
+3. Tandai `contact_click` sebagai key event bila definisi bisnis RFR menganggap klik kontak sebagai indikator niat menghubungi. Jangan tandai `service_path_select` sebagai konversi utama.
 4. Daftarkan custom dimensions dengan scope Event: `contact_channel`, `lead_segment`, `cta_location`, `page_path`, dan `service_segment`.
-5. Buat eksplorasi funnel: landing page → service_path_select (opsional) → contact_click. Bandingkan segmen, kanal, dan lokasi CTA.
-6. Buat laporan mingguan: sesi landing page, klik kontak unik, rasio klik kontak per sesi, segmen yang paling banyak diminati, dan CTA yang paling efektif. Gunakan periode yang sama saat membandingkan.
+5. Buat eksplorasi funnel: landing page → `service_path_select` (opsional) → `contact_click`. Bandingkan segmen, kanal, dan lokasi CTA.
+6. Buat laporan mingguan: sesi landing page, jumlah event `contact_click`, rasio event klik kontak terhadap sesi, segmen yang paling banyak diminati, dan CTA yang paling sering digunakan. Gunakan periode yang sama saat membandingkan. Angka event adalah jumlah interaksi yang tercatat, bukan jumlah orang unik atau klien.
 
 ## Definisi bisnis: klik bukan klien
 Klik WhatsApp/telepon hanya menunjukkan niat menghubungi. GA4 tidak membuktikan pesan terkirim, konsultasi berlangsung, calon klien memenuhi syarat, surat kuasa diterima, atau fee dibayar.
