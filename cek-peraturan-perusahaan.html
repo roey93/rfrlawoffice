@@ -384,7 +384,7 @@ function render(){
     if(q[0]==='ppK')return ppThreshold;
     if(q[0]==='pp1')return ppThreshold&&!hasPKB;
     if(['pp2','pp3','pp4','pp6','pp7','pp8','pp9','pp10'].includes(q[0]))return ppThreshold&&!hasPKB&&hasPP;
-    if(q[0]==='pp5')return ppThreshold;
+    if(q[0]==='pp5')return true;
     return true;
   });
   const N=active.length;
