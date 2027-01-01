@@ -270,8 +270,8 @@ textarea{font:inherit;font-size:16px;color:var(--ink);border:1px solid var(--lin
       <button type="button" data-v="pkwt" aria-pressed="false">PKWT (kontrak)</button>
     </div>
     <div class="row">
-      <label>Tanggal mulai bekerja<input type="date" id="tMulai" value="2018-03-01"></label>
-      <label>Tanggal berakhir / PHK<input type="date" id="tAkhir" value="2026-12-15"></label>
+      <label>Tanggal mulai bekerja<input type="date" id="tMulai" value=""></label>
+      <label>Tanggal berakhir / PHK<input type="date" id="tAkhir" value=""></label>
     </div>
   </fieldset>
 
@@ -280,14 +280,14 @@ textarea{font:inherit;font-size:16px;color:var(--ink);border:1px solid var(--lin
       <select id="skema"><option value="bulanan">Bulanan</option><option value="harian">Harian (upah sehari × 30)</option><option value="satuan">Satuan hasil (rata-rata 12 bulan)</option></select>
     </label>
     <div class="row" id="rowBulanan">
-      <label>Upah pokok (Rp)<input inputmode="numeric" id="pokok" class="rp" value="7.500.000"></label>
-      <label>Tunjangan tetap (Rp)<input inputmode="numeric" id="tunjangan" class="rp" value="1.000.000"></label>
+      <label>Upah pokok (Rp)<input inputmode="numeric" id="pokok" class="rp" value=""></label>
+      <label>Tunjangan tetap (Rp)<input inputmode="numeric" id="tunjangan" class="rp" value=""></label>
       <label>Upah minimum yang berlaku (Rp, opsional)<input inputmode="numeric" id="umPes" class="rp" placeholder="UMP/UMK"></label>
     </div>
-    <div class="row hide" id="rowHarian"><label>Upah sehari (Rp)<input inputmode="numeric" id="harian" class="rp" value="250.000"></label></div>
+    <div class="row hide" id="rowHarian"><label>Upah sehari (Rp)<input inputmode="numeric" id="harian" class="rp" value=""></label></div>
     <div class="row hide" id="rowSatuan">
-      <label>Rata-rata penghasilan 12 bulan (Rp)<input inputmode="numeric" id="satuan" class="rp" value="4.500.000"></label>
-      <label>Upah minimum domisili perusahaan (Rp)<input inputmode="numeric" id="umk" class="rp" value="5.400.000"></label>
+      <label>Rata-rata penghasilan 12 bulan (Rp)<input inputmode="numeric" id="satuan" class="rp" value=""></label>
+      <label>Upah minimum domisili perusahaan (Rp)<input inputmode="numeric" id="umk" class="rp" value=""></label>
     </div>
   </fieldset>
 
@@ -301,11 +301,12 @@ textarea{font:inherit;font-size:16px;color:var(--ink);border:1px solid var(--lin
       <select id="pkwtMode"><option value="normal">Jangka waktu habis / pekerjaan selesai</option><option value="pengusaha">Diakhiri pengusaha sebelum waktunya</option><option value="pekerja">Diakhiri pekerja sebelum waktunya</option></select>
     </label>
     <label id="lblSisa" class="hide">Jangka waktu PKWT sesuai kontrak (bulan)<input type="number" min="1" step="1" id="durasi" value="12"><span class="hint" id="akhirKontrak"></span></label>
+    <label>Kompensasi PKWT yang sudah dibayarkan untuk masa kerja/periode yang dihitung (Rp)<input inputmode="numeric" id="pkwtDibayar" class="rp" value="0"><span class="hint">Isi jumlah yang sudah diterima pekerja agar tidak dihitung dua kali. Periksa bukti pembayaran dan periode kontraknya.</span></label>
   </fieldset>
 
   <fieldset><legend>Uang penggantian hak dan uang pisah</legend>
     <div class="row">
-      <label>Sisa cuti tahunan (hari)<input type="number" min="0" id="cuti" value="6"></label>
+      <label>Sisa cuti tahunan (hari)<input type="number" min="0" id="cuti" value="0"></label>
       <label>Pembagi upah harian
         <select id="pembagi"><option value="25">1/25 (6 hari kerja)</option><option value="21">1/21 (5 hari kerja)</option><option value="30">1/30</option></select>
       </label>
@@ -381,7 +382,7 @@ textarea{font:inherit;font-size:16px;color:var(--ink);border:1px solid var(--lin
     <label class="chk"><input type="checkbox" id="uDenda"> <span>Hitung denda keterlambatan atas selisih upah <span class="hint">(Pasal 135 ayat 6 UU 27/2026 jo. Pasal 61 PP 36/2021)</span></span></label>
     <div class="row" id="rowDenda">
       <label>Tanggal gajian tiap bulan<input type="number" min="1" max="31" id="uTgl" value="28"></label>
-      <label>Dihitung sampai tanggal<input type="date" id="uSampai" value="2026-11-21"></label>
+      <label>Dihitung sampai tanggal<input type="date" id="uSampai" value=""></label>
     </div>
   </fieldset>
 </form>
@@ -591,8 +592,14 @@ function calc(){
   let owed=0;
   if(pk){
     const bln=mk.months;
-    if(bln<1)notes.push(['warn','Masa kerja kurang dari 1 bulan, belum berhak atas uang kompensasi PKWT.']);
-    else add('Uang kompensasi PKWT',`${bln} bln ÷ 12 × upah · ${rz==='baru'?'Pasal 88 jo. ':''}Pasal 16 PP 35/2021`,bln/12*u,'pkwt');
+    const kompensasiAkrual=bln/12*u, kompensasiDibayar=num('pkwtDibayar');
+    if(bln<1)notes.push(['warn','Masa kerja kurang dari 1 bulan penuh. Periksa tanggal dan ketentuan kompensasi yang berlaku sebelum menyimpulkan tidak ada hak.']);
+    else {
+      const sisaKompensasi=Math.max(0,kompensasiAkrual-kompensasiDibayar);
+      add('Uang kompensasi PKWT',`${bln} bln ÷ 12 × upah, dikurangi pembayaran terdahulu · ${rz==='baru'?'Pasal 88 jo. ':''}Pasal 16 PP 35/2021`,sisaKompensasi,'pkwt');
+      if(kompensasiDibayar>0)notes.push(['info',`Kompensasi yang telah dibayar (${fmt(kompensasiDibayar)}) dikurangkan dari estimasi akrual. Pastikan pembayaran tersebut benar-benar untuk masa kerja yang sama dan tidak mencakup periode lain.`]);
+      if(kompensasiDibayar>kompensasiAkrual)notes.push(['warn','Pembayaran kompensasi yang dimasukkan melebihi estimasi akrual periode ini. Periksa kembali riwayat kontrak dan bukti pembayaran.']);
+    }
     const pg=rz==='baru'?'Pasal 90 UU 27/2026':'Pasal 62 UU 13/2003';
     let sisa=0,sisaTxt='0 bln';
     const dur=Math.max(1,Math.round(+$('durasi').value||12)),A=new Date($('tMulai').value+'T00:00');
@@ -612,11 +619,15 @@ function calc(){
   } else {
     const r=R[rz].find(x=>x[0]===$('alasan').value)||R[rz][0];
     const [,,ps,mUp,mUpmk,uph,pisah]=r;
-    if(mUp){const b=upBulan(mk.years);add('Uang pesangon',`${fx(mUp)} × ${b} bln upah · ${ps} jo. ${p232('(2)')}`,mUp*b*u,'up');}
-    if(mUpmk){const b=upmkBulan(mk.years);
-      if(b)add('Uang penghargaan masa kerja',`${fx(mUpmk)} × ${b} bln upah · ${ps} jo. ${p232('(3)')}`,mUpmk*b*u,'up');
-      else notes.push(['info','Masa kerja di bawah 3 tahun, belum berhak atas UPMK.']);}
-    if(pisah){
+    if($('mikro').checked){
+      notes.push(['warn','Usaha mikro/kecil: kalkulator tidak menerapkan pengali pesangon/UPMK/uang pisah secara otomatis karena Pasal 250 UU 27/2026 menentukan besarannya berdasarkan kesepakatan. Masukkan nilai yang disepakati melalui telaah terpisah; komponen UPH yang diisi di bawah juga harus diverifikasi terhadap kesepakatan dan dokumen.']);
+    } else {
+      if(mUp){const b=upBulan(mk.years);add('Uang pesangon',`${fx(mUp)} × ${b} bln upah · ${ps} jo. ${p232('(2)')}`,mUp*b*u,'up');}
+      if(mUpmk){const b=upmkBulan(mk.years);
+        if(b)add('Uang penghargaan masa kerja',`${fx(mUpmk)} × ${b} bln upah · ${ps} jo. ${p232('(3)')}`,mUpmk*b*u,'up');
+        else notes.push(['info','Masa kerja di bawah 3 tahun, belum berhak atas UPMK.']);}
+    }
+    if(pisah&&!$('mikro').checked){
       const p=num('pisah');
       if(rz==='baru'){
         if(!$('pisah').value.trim())add('Uang pisah','paling sedikit 1 bln upah · Pasal 233 ayat (2)',u,'pisah');
@@ -631,7 +642,6 @@ function calc(){
     if(r[0]==='resign')notes.push(['info','Syarat resign: permohonan tertulis paling lambat 30 hari sebelumnya, tidak terikat ikatan dinas, dan tetap bekerja sampai tanggal pengunduran diri.']);
     if(r[0].startsWith('tahan'))notes.push(['info','Selama ditahan, pengusaha wajib memberi bantuan kepada keluarga tanggungan 25% sampai 50% dari upah, paling lama 6 bulan.']);
     if(rz==='baru'&&r[0]==='meninggal')notes.push(['info','Jumlah dibayarkan kepada ahli waris.']);
-    if($('mikro').checked)notes.push(['warn',`Usaha mikro/kecil: besaran hak ditentukan berdasarkan kesepakatan para pihak (${rz==='baru'?'Pasal 250 UU 27/2026':'Pasal 59 PP 35/2021'}). Angka di atas hanya acuan.`]);
   }
   const hari=+$('cuti').value||0,dv=+$('pembagi').value;
   if(hari>0)add('Penggantian cuti tahunan',`${hari} hari × upah/${dv} · ${p232('(4)',' huruf a')}`,hari*u/dv,'uph');
@@ -654,7 +664,7 @@ function calc(){
   copyText=`PERHITUNGAN HAK PEKERJA (${SRC[rz]})\nAlasan: ${alasanTxt}\nMasa kerja: ${mk.y} tahun ${mk.m} bulan ${mk.d} hari\nUpah dasar: ${fmt(u)} (${ket})\n\n`+rows.map(r=>`- ${r[0]}: ${fmt(r[2])}\n  (${r[1]})`).join('\n')+`\n\nTOTAL BRUTO: ${fmt(totalVal)}`+(final?`\nEstimasi PPh 21 final: ${fmt(pph)}\nDITERIMA BERSIH: ${fmt(totalVal-pph)}`:'')+(owed?`\nGanti rugi dibayar pekerja: ${fmt(owed)}`:'')+(notes.length?'\n\nCatatan:\n'+notes.map(n=>'- '+n[1]).join('\n'):'')+SIG;
   save();
 }
-const IDS=['tMulai','tAkhir','skema','pokok','tunjangan','harian','satuan','umk','alasan','mikro','pkwtMode','durasi','cuti','pembagi','ongkos','lain','pisah','gugatan','umPes','bayar','txPisah','txUph','txPkwt','sebelum'];
+const IDS=['tMulai','tAkhir','skema','pokok','tunjangan','harian','satuan','umk','alasan','mikro','pkwtMode','durasi','pkwtDibayar','cuti','pembagi','ongkos','lain','pisah','gugatan','umPes','bayar','txPisah','txUph','txPkwt','sebelum'];
 function save(){try{const o={st};IDS.forEach(i=>o[i]=$(i).type==='checkbox'?$(i).checked:$(i).value);localStorage.setItem('kalkPesangon',JSON.stringify(o));}catch(e){}}
 function load(){try{const o=JSON.parse(localStorage.getItem('kalkPesangon')||'null');if(!o)return;Object.assign(st,o.st||{});IDS.forEach(i=>{if(o[i]===undefined||i==='alasan')return;if($(i).type==='checkbox')$(i).checked=o[i];else $(i).value=o[i];});
   fillAlasan(rezimAktif()[0]);if(o.alasan)$('alasan').value=o.alasan;}catch(e){}}
@@ -668,7 +678,7 @@ $('reset').addEventListener('click',()=>{try{localStorage.removeItem('kalkPesang
 load();syncSeg();calc();
 
 /* ===== Kekurangan upah minimum ===== */
-let P=[{a:'2025-01',b:'2025-12',um:'5.000.000',bayar:'4.200.000',kec:false},{a:'2026-01',b:'2026-06',um:'5.300.000',bayar:'4.500.000',kec:false}];
+let P=[{a:'',b:'',um:'',bayar:'',kec:false}];
 try{const o=JSON.parse(localStorage.getItem('kalkUM')||'null');if(o&&o.P)P=o.P;if(o){['uMikro','uDenda'].forEach(i=>{if(o[i]!==undefined)$(i).checked=o[i];});['uTgl','uSampai'].forEach(i=>{if(o[i])$(i).value=o[i];});}}catch(e){}
 const bulanID=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
 const lblM=v=>{if(!v)return '?';const [y,m]=v.split('-');return bulanID[+m-1]+' '+y;};
@@ -692,26 +702,27 @@ let uCopy='';
 function calcUM(){
   const mikro=$('uMikro').checked,denda=$('uDenda').checked;$('rowDenda').classList.toggle('hide',!denda);
   const tgl=Math.min(31,Math.max(1,+$('uTgl').value||28)),until=$('uSampai').value?new Date($('uSampai').value+'T00:00'):new Date();
-  let tot=0,dTot=0,bln=0;const out=[],notes=[];
+  let tot=0,dTot=0,bln=0,interestMayApply=false;const out=[],notes=[];
   P.forEach((p,i)=>{
     if(!p.a||!p.b||p.b<p.a){out.push(`<tr><td colspan="2">Periode ${i+1}: periksa bulan awal dan akhir.</td></tr>`);return;}
     const [y1,m1]=p.a.split('-').map(Number),[y2,m2]=p.b.split('-').map(Number),n=(y2*12+m2)-(y1*12+m1)+1;
     const um=rpN(p.um),bayar=rpN(p.bayar),batas=mikro?um*0.5:um,sel=p.kec?0:Math.max(0,batas-bayar),sub=sel*n;
     let dd=0;
-    if(denda&&sel>0){for(let k=0;k<n;k++){const yy=y1+Math.floor((m1-1+k)/12),mm=(m1-1+k)%12;const last=new Date(yy,mm+1,0).getDate();const due=new Date(yy,mm,Math.min(tgl,last));const days=Math.floor((until-due)/864e5);if(days>0)dd+=dendaPct(days)*sel;}}
+    if(denda&&sel>0){for(let k=0;k<n;k++){const yy=y1+Math.floor((m1-1+k)/12),mm=(m1-1+k)%12;const last=new Date(yy,mm+1,0).getDate();const due=new Date(yy,mm,Math.min(tgl,last));const days=Math.floor((until-due)/864e5);if(days>0){dd+=dendaPct(days)*sel;if(days>31)interestMayApply=true;}}}
     tot+=sub;dTot+=dd;bln+=n;
     out.push(`<tr><td>${lblM(p.a)} – ${lblM(p.b)} (${n} bln)<small>${p.kec?'perkecualian gubernur, tidak dihitung':`${fmt(batas)}${mikro?' (50% UM)':''} − ${fmt(bayar)} = ${fmt(sel)} × ${n} bln`}${dd?` · denda ${fmt(dd)}`:''}</small></td><td class="n">${fmt(sub)}</td></tr>`);
   });
   const grand=tot+dTot;
   out.push(`<tr class="sum"><td>Kekurangan upah</td><td class="n">${fmt(tot)}</td></tr>`);
-  if(denda)out.push(`<tr><td>Denda keterlambatan<small>Pasal 61 PP 36/2021, tanpa bunga bank</small></td><td class="n">${fmt(dTot)}</td></tr><tr class="sum"><td>Total tuntutan</td><td class="n">${fmt(grand)}</td></tr>`);
+  if(denda)out.push(`<tr><td>Denda keterlambatan<small>Pasal 61 PP 36/2021; belum termasuk bunga setelah 1 bulan</small></td><td class="n">${fmt(dTot)}</td></tr><tr class="sum"><td>Total tuntutan</td><td class="n">${fmt(grand)}</td></tr>`);
   $('uItems').innerHTML=out.join('');
   $('uTotal').textContent=fmt(denda?grand:tot);$('uSub').textContent=denda?'Kekurangan upah ditambah denda keterlambatan':'Kekurangan upah yang wajib dibayar';
-  if(mikro)notes.push(['info','Untuk usaha mikro dan kecil, batas yang dipakai adalah 50% dari upah minimum. Bila upah yang disepakati lebih tinggi, isi kolom upah minimum dengan dua kali upah kesepakatan, atau hitung selisih terhadap kesepakatan itu.']);
+  if(mikro)notes.push(['info','Untuk usaha mikro dan kecil, ketentuan Pasal 144 UU 27/2026 menggunakan formula khusus berbasis rata-rata konsumsi masyarakat dan garis kemiskinan provinsi. Angka 50% dari UMP/UMK bukan pendekatan otomatis yang aman. Masukkan batas minimum yang telah diverifikasi berdasarkan ketentuan dan data yang berlaku; kalkulator tidak menentukan angka tersebut otomatis.']);
+  if(interestMayApply)notes.push(['warn','Ada periode keterlambatan lebih dari 1 bulan. Pasal 61 ayat (1) huruf c PP 36/2021 menambahkan bunga sebesar suku bunga tertinggi yang berlaku pada bank pemerintah setelah sebulan. Bunga tidak dihitung otomatis di sini karena perlu menentukan suku bunga yang berlaku untuk periode terkait. Nilai denda pada kalkulator belum merupakan total akhir.']);
   if(tot>0)notes.push(['warn',`Selisih ${fmt(tot)} selama ${bln} bulan. Membayar di bawah upah minimum adalah tindak pidana (Pasal 288), dan kewajiban membayar selisih tetap ada (Pasal 298).`]);
   if(tot>0)notes.push(['info','Bila hubungan kerja berakhir, pesangon juga dihitung dengan upah minimum. Isi kolom upah minimum di tab Pesangon dan PHK.']);
   $('uNotes').innerHTML=notes.map(n=>`<div class="note ${n[0]==='info'?'info':''}">${n[1]}</div>`).join('');
-  uCopy='PERHITUNGAN KEKURANGAN UPAH MINIMUM (UU 27/2026)\n'+P.map((p,i)=>{const n=p.a&&p.b?((+p.b.slice(0,4))*12+(+p.b.slice(5)))-((+p.a.slice(0,4))*12+(+p.a.slice(5)))+1:0;return `- ${lblM(p.a)} s.d. ${lblM(p.b)} (${n} bln): UM ${fmt(rpN(p.um))}, dibayar ${fmt(rpN(p.bayar))}${p.kec?' [perkecualian]':''}`;}).join('\n')+`\n\nKekurangan upah: ${fmt(tot)}`+(denda?`\nDenda keterlambatan: ${fmt(dTot)}\nTOTAL: ${fmt(grand)}`:'')+'\nDasar: Pasal 135 ayat (4)-(5), Pasal 140 ayat (5), Pasal 288 dan Pasal 298 UU 27/2026.'+SIG;
+  uCopy='PERHITUNGAN KEKURANGAN UPAH MINIMUM (UU 27/2026)\n'+P.map((p,i)=>{const n=p.a&&p.b?((+p.b.slice(0,4))*12+(+p.b.slice(5)))-((+p.a.slice(0,4))*12+(+p.a.slice(5)))+1:0;return `- ${lblM(p.a)} s.d. ${lblM(p.b)} (${n} bln): UM ${fmt(rpN(p.um))}, dibayar ${fmt(rpN(p.bayar))}${p.kec?' [perkecualian]':''}`;}).join('\n')+`\n\nKekurangan upah: ${fmt(tot)}`+(denda?`\nDenda keterlambatan (belum termasuk bunga setelah 1 bulan): ${fmt(dTot)}\nTOTAL SEMENTARA: ${fmt(grand)}`:'')+'\nDasar: Pasal 135 ayat (4)-(5), Pasal 140 ayat (5), Pasal 288 dan Pasal 298 UU 27/2026.'+SIG;
   try{localStorage.setItem('kalkUM',JSON.stringify({P,uMikro:mikro,uDenda:denda,uTgl:$('uTgl').value,uSampai:$('uSampai').value}));}catch(e){}
 }
 $('uCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(uCopy);$('uCopyMsg').textContent='Rincian tersalin.';}catch(e){$('uCopyMsg').textContent='Browser menolak menyalin otomatis.';}});
