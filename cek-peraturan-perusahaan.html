@@ -188,6 +188,21 @@ textarea{font:inherit;font-size:16px;color:var(--ink);border:1px solid var(--lin
 .mnav a{display:block;padding:12px 18px;font-size:15px;color:#16264a;text-decoration:none}}
 @media(max-width:520px){.sx-cta{display:none}.sx-brand span{font-size:17px}}
 .ex h2{margin-top:6px}.ex h3{font-size:17px;font-weight:700;margin:24px 0 6px}.ex p,.ex li{max-width:74ch}.ex ul{padding-left:20px;margin:8px 0}.ex li{margin:4px 0}.ex a{color:inherit;text-decoration:underline;text-underline-offset:3px}.ex details{border-top:1px solid var(--line);padding:12px 0}.ex details:last-of-type{border-bottom:1px solid var(--line)}.ex summary{cursor:pointer;font-weight:700}.ex details p{margin:8px 0 0}
+
+/* Rekomendasi perbaikan berdasarkan tingkat risiko */
+.risk-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0}
+.risk-stat{background:var(--bg);border:1px solid var(--line);padding:12px;border-radius:6px}
+.risk-stat b{display:block;font-size:24px;line-height:1.2;font-variant-numeric:tabular-nums}
+.risk-stat span{font-size:12px;color:var(--mut)}
+.risk-card{background:var(--bg);border:1px solid var(--line);border-left:4px solid #64748b;border-radius:6px;padding:14px;margin:10px 0}
+.risk-card.critical{border-left-color:#b3261e}.risk-card.high{border-left-color:#b7791f}.risk-card.medium{border-left-color:#2563a6}.risk-card.low{border-left-color:#287a4b}
+.risk-card h3{font-size:16px;margin:4px 0 8px;color:var(--ink)}
+.risk-tag{display:inline-block;font-size:11px;letter-spacing:.04em;text-transform:uppercase;font-weight:800;padding:3px 8px;border-radius:3px;background:var(--pan);color:var(--ink)}
+.risk-card.critical .risk-tag{background:#fce8e6;color:#9b1c16}.risk-card.high .risk-tag{background:#fff1d6;color:#805300}.risk-card.medium .risk-tag{background:#e8f1fb;color:#174f86}.risk-card.low .risk-tag{background:#e8f5ec;color:#21633a}
+.risk-card ul{margin:6px 0 0;padding-left:20px}.risk-card li{margin:4px 0}.risk-meta{font-size:13px;color:var(--mut);margin:8px 0 0}.risk-action{background:var(--pan);padding:10px 12px;margin-top:10px;border-radius:4px;font-size:14px}
+.risk-tools{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+@media(max-width:560px){.risk-summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media print{header.sx,footer.sx-foot,.sx-band,.wa-float,#cqReset,#cqCopy,.risk-tools,#telaahSec{display:none!important}.slip{position:static!important;border:0!important;background:#fff!important;color:#111!important}.risk-card{break-inside:avoid}.risk-summary{grid-template-columns:repeat(4,1fr)}body{background:#fff!important;color:#111!important}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <!-- Google tag (gtag.js) -->
@@ -371,44 +386,89 @@ const Q=[
   ['wk5','Perusahaan sudah merencanakan penyediaan dana cadangan pesangon?','tidak','sedang','Pengusaha selain usaha mikro dan kecil wajib menyediakan dana cadangan pesangon yang dikelola lembaga pemerintah. Rinciannya menunggu Peraturan Pemerintah, tetapi kebutuhan dananya sebaiknya mulai dihitung.','Pasal 253']]]
 ];
 const ALL=Q.flatMap(s=>s[1]);
+const RISK={pp1:'critical',wk4:'critical',pp2:'high',pp5:'high',pp6:'high',pp7:'high',pp8:'high',pp9:'high',pp10:'high',ph1:'high',ph2:'high',ph3:'high',ph7:'high',kw1:'high',kw2:'high',pp3:'medium',pp4:'medium',ph4:'medium',ph5:'medium',ph6:'medium',kw3:'medium',kw4:'medium',wk1:'medium',wk2:'medium',wk3:'medium',wk5:'medium'};
+const RISK_LABEL={critical:'Kritis',high:'Tinggi',medium:'Sedang',low:'Rendah'};
+const RECOMMENDATIONS={
+pp1:{why:'Perusahaan mungkin belum memiliki PP yang berlaku meskipun memenuhi ambang kewajiban dan tidak menggunakan PKB.',actions:['Pastikan jumlah pekerja dan status PKB.','Periksa PP terakhir dan status pengesahannya.','Jika kewajiban berlaku, siapkan penyusunan dan pengajuan pengesahan.'],docs:['Naskah PP dan bukti pengesahan','Data jumlah pekerja','PKB jika ada']},
+pp2:{why:'Masa berlaku PP perlu dipastikan karena berlaku paling lama dua tahun.',actions:['Periksa tanggal pengesahan dan berakhirnya PP.','Siapkan pembaruan dan pengesahan sebelum masa berlaku berakhir.','Harmonisasikan naskah dengan ketentuan terbaru.'],docs:['PP dan keputusan pengesahan','Riwayat pembaruan']},
+pp3:{why:'Bukti permintaan masukan perwakilan pekerja atau serikat belum dipastikan.',actions:['Dokumentasikan permintaan pendapat dan masukan.','Simpan undangan, notulen, tanggapan, dan bukti penyampaian draf.'],docs:['Undangan konsultasi','Notulen dan tanggapan','Draf PP']},
+pp4:{why:'Pemberitahuan, penjelasan, atau pembagian salinan PP belum dipastikan.',actions:['Jelaskan isi PP kepada pekerja.','Bagikan salinan cetak atau elektronik dan dokumentasikan penerimaannya.'],docs:['Bukti sosialisasi','Daftar penerimaan atau bukti distribusi elektronik']},
+pp5:{why:'Struktur dan skala upah serta lampirannya perlu diverifikasi.',actions:['Pastikan struktur dan skala upah disusun dan diterapkan.','Pastikan dokumen dilampirkan pada PP atau PKB.','Periksa konsistensi dengan pengupahan aktual.'],docs:['Struktur dan skala upah','PP/PKB beserta lampiran','Bukti penerapan']},
+pp6:{why:'Materi minimum mengenai hak dan kewajiban pengusaha belum teridentifikasi.',actions:['Tambahkan hak dan kewajiban pengusaha secara jelas.','Harmonisasikan dengan perjanjian kerja dan peraturan lebih tinggi.'],docs:['Naskah PP','Perjanjian kerja dan kebijakan terkait']},
+pp7:{why:'Materi minimum mengenai hak dan kewajiban pekerja belum teridentifikasi.',actions:['Tambahkan hak dan kewajiban pekerja secara jelas.','Pastikan rumusan tidak mengurangi hak normatif.'],docs:['Naskah PP','Perjanjian kerja dan kebijakan terkait']},
+pp8:{why:'Syarat kerja belum teridentifikasi secara memadai.',actions:['Lengkapi syarat kerja yang relevan dengan kegiatan perusahaan.','Pastikan selaras dengan perjanjian kerja dan hukum.'],docs:['Naskah PP','Kebijakan HR dan perjanjian kerja']},
+pp9:{why:'Tata tertib perusahaan belum teridentifikasi secara memadai.',actions:['Rumuskan tata tertib secara jelas dan proporsional.','Pastikan jenis pelanggaran dan konsekuensi disiplin tidak bertentangan dengan hukum.'],docs:['Naskah PP','SOP dan kebijakan disiplin']},
+pp10:{why:'Jangka waktu berlakunya PP belum teridentifikasi.',actions:['Cantumkan periode berlakunya PP secara tegas.','Pastikan masa berlaku tidak melebihi batas hukum.'],docs:['Naskah PP','Bukti pengesahan']},
+ph1:{why:'Pengali pesangon dalam PP mungkin tidak sesuai dengan ketentuan yang berlaku.',actions:['Identifikasi klausul dan alasan PHK terkait.','Bandingkan formula dengan ketentuan hukum pada tanggal peristiwa.','Revisi klausul yang tidak sesuai.'],docs:['Naskah PP','Matriks alasan PHK dan hak PHK']},
+ph2:{why:'Klausul efisiensi sebagai alasan PHK perlu ditinjau.',actions:['Identifikasi klausul yang menyebut efisiensi.','Periksa dasar hukum dan fakta yang relevan.','Sesuaikan redaksi tanpa menghilangkan hak pekerja.'],docs:['Naskah PP','Kebijakan restrukturisasi dan PHK']},
+ph3:{why:'Mekanisme PHK langsung tanpa tahapan peringatan perlu diverifikasi.',actions:['Tinjau klausul pelanggaran berat atau mendesak.','Sesuaikan prosedur surat peringatan dan PHK.','Pisahkan proses disiplin dari penanganan dugaan tindak pidana.'],docs:['Naskah PP','SOP disiplin','Surat peringatan dan dokumen PHK']},
+ph4:{why:'Rincian pelanggaran dan masa berlaku surat peringatan belum dipastikan.',actions:['Buat klasifikasi pelanggaran yang jelas dan proporsional.','Atur masa berlaku surat peringatan sesuai hukum.','Pastikan pekerja memperoleh pemberitahuan dan kesempatan menjelaskan.'],docs:['Naskah PP','Matriks pelanggaran','Template surat peringatan']},
+ph5:{why:'Besaran uang pisah belum diatur secara tegas.',actions:['Tentukan besaran atau formula uang pisah dalam PP, PK, atau PKB.','Pastikan rumusan konsisten dengan ketentuan minimum.'],docs:['Naskah PP/PKB','Kebijakan pengunduran diri']},
+ph6:{why:'Prosedur pemanggilan tertulis untuk pekerja mangkir belum dipastikan.',actions:['Atur pencatatan ketidakhadiran dan pemanggilan tertulis.','Simpan bukti pengiriman dan penerimaan panggilan.','Verifikasi semua syarat sebelum mengambil kesimpulan.'],docs:['Naskah PP','Daftar hadir','Surat panggilan dan bukti pengiriman']},
+ph7:{why:'Ketentuan skorsing tanpa upah berpotensi bertentangan dengan hak pekerja selama proses PHK.',actions:['Tunda penerapan klausul sampai dilakukan verifikasi hukum.','Revisi klausul skorsing agar pembayaran mengikuti ketentuan.','Audit kasus skorsing yang sedang berjalan.'],docs:['Naskah PP','Kebijakan skorsing','Slip gaji dan catatan kasus']},
+kw1:{why:'PKWT untuk pekerjaan bersifat tetap berisiko tidak memenuhi syarat penggunaan PKWT.',actions:['Petakan sifat pekerjaan dan kebutuhan tenaga kerja.','Tinjau PKWT untuk pekerjaan terus-menerus atau tetap.','Evaluasi status hubungan kerja dan hak pekerja berdasarkan fakta.'],docs:['PKWT','Uraian jabatan','Struktur organisasi dan analisis pekerjaan']},
+kw2:{why:'Jangka waktu atau perpanjangan PKWT mungkin melampaui batas.',actions:['Audit tanggal mulai, berakhir, dan seluruh perpanjangan PKWT.','Periksa pemberitahuan tertulis sebelum perpanjangan.','Evaluasi konsekuensi hukum kontrak yang melampaui batas.'],docs:['Seluruh PKWT','Surat perpanjangan','Bukti pemberitahuan']},
+kw3:{why:'Klausul masa percobaan dalam PKWT tidak sesuai ketentuan.',actions:['Hapus klausul masa percobaan dari template PKWT.','Pastikan masa kerja tetap dihitung dan hak pekerja tidak dikurangi.'],docs:['Template dan PKWT ditandatangani','Kebijakan onboarding']},
+kw4:{why:'Pencatatan PKWT belum dapat dipastikan.',actions:['Periksa status pencatatan setiap PKWT.','Lengkapi pencatatan dalam tenggat dan simpan tanda terima.'],docs:['PKWT ditandatangani','Bukti pencatatan']},
+wk1:{why:'Pengaturan dan pelaksanaan lembur belum dipastikan memenuhi persyaratan.',actions:['Tinjau klausul lembur dan persetujuan pekerja.','Pastikan perintah lembur terdokumentasi tertulis dan/atau digital.','Audit jam dan pembayaran lembur, termasuk pengecualian sektor.'],docs:['Naskah PP','Persetujuan dan perintah lembur','Rekap jam dan pembayaran']},
+wk2:{why:'Perlakuan cuti bersama terhadap hak cuti tahunan perlu diperiksa.',actions:['Tinjau kebijakan cuti bersama.','Koreksi saldo cuti jika terdapat pemotongan yang tidak sesuai.'],docs:['Naskah PP','Kebijakan cuti','Catatan saldo cuti']},
+wk3:{why:'Hak istirahat panjang perlu diperiksa berdasarkan masa kerja dan ketentuan.',actions:['Tinjau kebijakan dan kelompok pekerja yang memenuhi syarat.','Periksa apakah hak diberikan dan dicatat dengan benar.'],docs:['Naskah PP','Data masa kerja','Catatan istirahat']},
+wk4:{why:'Ada kemungkinan pembayaran upah di bawah batas yang berlaku. Status usaha dan dasar kesepakatan harus diverifikasi.',actions:['Segera audit struktur upah dan pembayaran aktual.','Verifikasi status usaha mikro/kecil dan rezim pengupahan yang berlaku.','Periksa kesepakatan, upah minimum relevan, dan periode pembayaran.','Jika terdapat kekurangan, tindak lanjuti pemenuhan hak setelah verifikasi.'],docs:['Daftar upah dan slip gaji','Bukti transfer','Data status usaha','Kesepakatan upah','Ketentuan upah minimum']},
+wk5:{why:'Kewajiban atau rencana penyediaan dana cadangan pesangon perlu dikonfirmasi.',actions:['Verifikasi kategori usaha perusahaan.','Pantau ketentuan pelaksana tentang mekanisme dana cadangan.','Petakan potensi kewajiban pesangon untuk perencanaan keuangan.'],docs:['Data klasifikasi usaha','Data masa kerja dan upah','Proyeksi kewajiban PHK']}
+};
+
 let A={};try{A=JSON.parse(localStorage.getItem('cekPP')||'{}')||{}}catch(e){}
 $('cq').innerHTML=Q.map((s,si)=>`<fieldset><legend>${si+1}. ${s[0]}</legend>`+s[1].map(q=>`<div class="cqi" data-id="${q[0]}"><p class="cqq">${q[1]}</p><div class="seg" role="group" aria-label="Jawaban">${['ya','tidak','tahu'].map(v=>`<button type="button" data-v="${v}" aria-pressed="false">${v==='ya'?'Ya':v==='tidak'?'Tidak':'Tidak tahu'}</button>`).join('')}</div></div>`).join('')+`</fieldset>`).join('');
 let text='';
+
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function render(){
-  const ppThreshold=A.pp0==='ya';
-  const ppQuestion=document.querySelector('.cqi[data-id="pp1"]');if(ppQuestion)ppQuestion.style.display=ppThreshold?'':'none';
-  document.querySelectorAll('.cqi').forEach(el=>{const v=A[el.dataset.id];el.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===v)));});
-  const hasPKB=A.ppK==='ya';
-  const hasPP=A.pp1==='ya';
-  const active=ALL.filter(q=>{
-    if(q[0]==='ppK')return ppThreshold;
-    if(q[0]==='pp1')return ppThreshold&&!hasPKB;
-    if(['pp2','pp3','pp4','pp6','pp7','pp8','pp9','pp10'].includes(q[0]))return ppThreshold&&!hasPKB&&hasPP;
-    if(q[0]==='pp5')return true;
-    return true;
-  });
-  const N=active.length;
-  document.querySelectorAll('.cqi').forEach(el=>{el.style.display=active.some(q=>q[0]===el.dataset.id)?'':'none';});
-  const answered=active.filter(q=>A[q[0]]).length;
-  const hit=active.filter(q=>q[2]!=='__none__'&&A[q[0]]===q[2]),unk=active.filter(q=>A[q[0]]==='tahu');
-  const hi=hit.filter(q=>q[3]==='tinggi'),md=hit.filter(q=>q[3]==='sedang');
-  $('cqScore').textContent=answered<N?`${answered} / ${N}`:(hit.length?`${hit.length} temuan`:'Tidak ada temuan');
-  $('cqSub').textContent=answered<N?'pertanyaan terjawab':(hit.length?'hal yang perlu ditinjau':'berdasarkan jawaban Anda');
-  $('cqCount').innerHTML=answered?`<span>Risiko tinggi <b>${hi.length}</b></span><span>Risiko sedang <b>${md.length}</b></span><span>Perlu dipastikan <b>${unk.length}</b></span>`:'';
-  const item=(q,cls,lbl)=>{const group=Q.find(s=>s[1].includes(q))?.[0]||'Pemeriksaan';return `<div class="cqf ${cls}"><small>${group}</small><b>${lbl}</b> ${q[4]} <small>${q[5]} UU 27/2026</small></div>`;};
-  let h=hi.map(q=>item(q,'hi','Tinggi.')).join('')+md.map(q=>item(q,'md','Sedang.')).join('');
-  if(unk.length)h+=`<div class="cqf un"><b>Perlu dipastikan.</b> ${unk.length} hal belum diketahui jawabannya: ${unk.map(q=>q[5]).join('; ')}.</div>`;
-  if(answered&&!h)h='<p class="hint">Belum ada ketidaksesuaian yang teridentifikasi dari jawaban yang sudah diberikan. Ini bukan sertifikasi kepatuhan dan tidak menggantikan pemeriksaan naskah PP/PKB serta praktik kerja.</p>';
-  if(!answered)h='<p class="hint">Mulai jawab pertanyaan di sebelah kiri. Temuan akan muncul di sini.</p>';
-  if(A.pp0==='tidak')h+='<div class="cqf un"><b>Catatan cakupan.</b> Berdasarkan jawaban Anda, perusahaan mempekerjakan kurang dari 10 orang. Kewajiban PP berdasarkan ambang 10 pekerja tidak dinilai sebagai temuan pada alat bantu ini. Kewajiban ketenagakerjaan lain tetap perlu dipenuhi.</div>';
-  if(ppThreshold&&A.ppK==='ya')h+='<div class="cqf un"><b>Catatan instrumen.</b> Perusahaan menyatakan memiliki PKB yang berlaku. Butir khusus PP tidak diterapkan karena PKB yang berlaku menjadi pengecualian atas kewajiban membuat PP. Pastikan PKB benar-benar berlaku dan telah memenuhi ketentuan yang relevan.</div>';
-  if(!A.pp0||A.pp0==='tahu')h+='<div class="cqf un"><b>Ambang pekerja belum dipastikan.</b> Penilaian kewajiban PP/PKB belum dapat disimpulkan sebelum jumlah pekerja dijawab.</div>';
-  if(ppThreshold&&!A.ppK)h+='<div class="cqf un"><b>Status PKB belum dipastikan.</b> Tentukan terlebih dahulu apakah perusahaan memiliki PKB yang berlaku sebelum menilai kewajiban PP.</div>';
-  if(ppThreshold&&A.ppK==='tidak'&&!A.pp1)h+='<div class="cqf un"><b>Status PP belum dipastikan.</b> Jawab apakah perusahaan memiliki PP yang berlaku/disahkan.</div>';
-  if(answered===N&&hit.length)h+='<div class="note">Hasil ini merupakan indikasi awal untuk diverifikasi. Sebagian pertanyaan menilai praktik ketenagakerjaan (misalnya pembayaran upah dan pelaksanaan lembur), bukan semata-mata substansi naskah PP. Temuan tidak otomatis berarti seluruh PP tidak sah atau pasti ditolak pengesahannya. Perlu pemeriksaan naskah, bukti, status PKB, dan fakta perusahaan.</div>';
-  $('cqList').innerHTML=h;
-  text=`HASIL PEMERIKSAAN AWAL HR & PERATURAN PERUSAHAAN (UU 27/2026)\nCatatan: hasil mandiri, bukan sertifikasi kepatuhan atau pendapat hukum final.\nTerjawab: ${answered} dari ${N} pertanyaan\nRisiko tinggi: ${hi.length} · Risiko sedang: ${md.length} · Perlu dipastikan: ${unk.length}\n\n`+hi.concat(md).map(q=>`- [${q[3].toUpperCase()}] [${Q.find(s=>s[1].includes(q))?.[0]||'Pemeriksaan'}] ${q[4]} (${q[5]})`).join('\n')+(unk.length?`\n\nPerlu dipastikan:\n`+unk.map(q=>`- ${q[1]}`).join('\n'):'')+'\n\n—\nCek Peraturan Perusahaan · rfrlawoffice.my.id';
-  try{localStorage.setItem('cekPP',JSON.stringify(A))}catch(e){}
+ const ppThreshold=A.pp0==='ya',ppQuestion=document.querySelector('.cqi[data-id="pp1"]');
+ if(ppQuestion)ppQuestion.style.display=ppThreshold?'':'none';
+ document.querySelectorAll('.cqi').forEach(el=>{const v=A[el.dataset.id];el.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===v)));});
+ const hasPKB=A.ppK==='ya',hasPP=A.pp1==='ya';
+ const active=ALL.filter(q=>{
+  if(q[0]==='ppK')return ppThreshold;
+  if(q[0]==='pp1')return ppThreshold&&!hasPKB;
+  if(['pp2','pp3','pp4','pp6','pp7','pp8','pp9','pp10'].includes(q[0]))return ppThreshold&&!hasPKB&&hasPP;
+  if(q[0]==='pp5')return true;
+  return true;
+ });
+ const N=active.length,answered=active.filter(q=>A[q[0]]).length;
+ const hit=active.filter(q=>q[2]!=='__none__'&&A[q[0]]===q[2]),unk=active.filter(q=>A[q[0]]==='tahu');
+ const findings=hit.map(q=>Object.assign(q,{risk:RISK[q[0]]||'medium'}));
+ const counts={critical:0,high:0,medium:0,low:0};
+ findings.forEach(q=>counts[q.risk]++);
+ const fullyAnswered=answered===N&&unk.length===0;
+ if(fullyAnswered&&findings.length===0)counts.low=1;
+ const order={critical:0,high:1,medium:2,low:3},label=RISK_LABEL;
+ findings.sort((a,b)=>order[a.risk]-order[b.risk]);
+ document.querySelectorAll('.cqi').forEach(el=>{el.style.display=active.some(q=>q[0]===el.dataset.id)?'':'none';});
+ $('cqScore').textContent=answered<N?answered+' / '+N:(findings.length?findings.length+' temuan':(fullyAnswered?'Tidak ada temuan':'Perlu verifikasi'));
+ $('cqSub').textContent=answered<N?'pertanyaan terjawab':(findings.length?'temuan untuk ditindaklanjuti':(fullyAnswered?'tidak ada indikasi temuan dari jawaban':'masih ada jawaban yang perlu dipastikan'));
+ $('cqCount').innerHTML=answered?'<span>Kritis <b>'+counts.critical+'</b></span><span>Tinggi <b>'+counts.high+'</b></span><span>Sedang <b>'+counts.medium+'</b></span><span>Belum dipastikan <b>'+unk.length+'</b></span>':'';
+ const groupOf=q=>Q.find(s=>s[1].includes(q))?.[0]||'Pemeriksaan';
+ const cards=findings.map(q=>{
+  const rec=RECOMMENDATIONS[q[0]]||{why:'Temuan memerlukan verifikasi lebih lanjut.',actions:['Periksa naskah dan praktik perusahaan terhadap ketentuan yang berlaku.'],docs:['Naskah PP/PKB dan dokumen pendukung']};
+  return '<article class="risk-card '+q.risk+'"><span class="risk-tag">Risiko '+label[q.risk]+'</span><h3>'+esc(q[1])+'</h3><p><b>Indikasi temuan:</b> '+esc(q[4])+'</p><p><b>Mengapa perlu diperhatikan:</b> '+esc(rec.why)+'</p><p><b>Dasar hukum:</b> '+esc(q[5])+' UU No. 27 Tahun 2026.</p><div class="risk-action"><b>Rekomendasi perbaikan</b><ul>'+rec.actions.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div><p><b>Dokumen yang perlu diperiksa:</b></p><ul>'+rec.docs.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><p class="risk-meta">Bidang: '+esc(groupOf(q))+' · ID pemeriksaan: '+esc(q[0])+'</p></article>';
+ }).join('');
+ let h='<div class="risk-summary">'+['critical','high','medium','low'].map(k=>'<div class="risk-stat"><b>'+counts[k]+'</b><span>Risiko '+label[k]+'</span></div>').join('')+'</div>';
+ if(findings.length)h+='<h3>Rekomendasi perbaikan berdasarkan prioritas</h3>'+cards;
+ if(unk.length)h+='<div class="cqf un"><b>Belum terverifikasi ('+unk.length+').</b> Jawaban “Tidak tahu” tidak otomatis dinilai patuh atau melanggar. Periksa: '+unk.map(q=>esc(q[1])).join('; ')+'.</div>';
+ if(!answered)h='<p class="hint">Mulai jawab pertanyaan di sebelah kiri. Ringkasan risiko dan rekomendasi akan muncul di sini.</p>';
+ if(A.pp0==='tidak')h+='<div class="cqf un"><b>Catatan cakupan.</b> Berdasarkan jawaban Anda, perusahaan mempekerjakan kurang dari 10 orang. Kewajiban PP berdasarkan ambang 10 pekerja tidak dinilai sebagai temuan pada alat bantu ini. Kewajiban ketenagakerjaan lain tetap perlu dipenuhi.</div>';
+ if(ppThreshold&&A.ppK==='ya')h+='<div class="cqf un"><b>Catatan instrumen.</b> Perusahaan menyatakan memiliki PKB yang berlaku. Butir khusus PP tidak diterapkan karena PKB yang berlaku menjadi pengecualian atas kewajiban membuat PP. Pastikan PKB benar-benar berlaku dan memenuhi ketentuan yang relevan.</div>';
+ if(!A.pp0||A.pp0==='tahu')h+='<div class="cqf un"><b>Ambang pekerja belum dipastikan.</b> Penilaian kewajiban PP/PKB belum dapat disimpulkan sebelum jumlah pekerja dijawab.</div>';
+ if(ppThreshold&&A.ppK!=='ya'&&!A.ppK)h+='<div class="cqf un"><b>Status PKB belum dipastikan.</b> Tentukan terlebih dahulu apakah perusahaan memiliki PKB yang berlaku.</div>';
+ if(ppThreshold&&A.ppK==='tidak'&&!A.pp1)h+='<div class="cqf un"><b>Status PP belum dipastikan.</b> Jawab apakah perusahaan memiliki PP yang berlaku/disahkan.</div>';
+ if(fullyAnswered&&!findings.length)h+='<article class="risk-card low"><span class="risk-tag">Risiko rendah teridentifikasi</span><h3>Tidak ada ketidaksesuaian yang teridentifikasi dari jawaban</h3><p>Hasil ini bukan sertifikasi kepatuhan. Pemeriksaan naskah PP/PKB, dokumen, dan praktik perusahaan tetap diperlukan.</p><div class="risk-action"><b>Rekomendasi:</b> Simpan bukti kepatuhan, lakukan evaluasi berkala, dan perbarui kebijakan apabila terdapat perubahan hukum atau kondisi kerja.</div></article>';
+ if(answered)h+='<div class="note">Penting: klasifikasi risiko merupakan penyaringan awal berdasarkan jawaban mandiri, bukan kesimpulan bahwa perusahaan atau PP pasti melanggar hukum. Verifikasi naskah, dokumen, status PKB, kategori usaha, dan fakta aktual sebelum mengambil tindakan.</div>';
+ h+='<div class="risk-tools"><button type="button" class="btn" id="cqPrint">Cetak / Simpan PDF</button></div>';
+ $('cqList').innerHTML=h;
+ const lines=findings.map(q=>{const rec=RECOMMENDATIONS[q[0]]||{actions:['Periksa naskah dan praktik perusahaan.'],docs:[]};return '- ['+label[q.risk].toUpperCase()+'] '+q[1]+'\n  Temuan: '+q[4]+'\n  Dasar hukum: '+q[5]+' UU No. 27 Tahun 2026\n  Rekomendasi: '+rec.actions.join('; ')+'\n  Dokumen: '+rec.docs.join('; ');});
+ text='LAPORAN PEMERIKSAAN AWAL HR & PERATURAN PERUSAHAAN\nUU No. 27 Tahun 2026\nCatatan: hasil mandiri, bukan sertifikasi kepatuhan atau pendapat hukum final.\nTerjawab: '+answered+' dari '+N+' pertanyaan\nRisiko kritis: '+counts.critical+' · Tinggi: '+counts.high+' · Sedang: '+counts.medium+' · Rendah: '+counts.low+'\nBelum dipastikan: '+unk.length+'\n\n'+lines.join('\n\n')+(unk.length?'\n\nBELUM TERVERIFIKASI:\n'+unk.map(q=>'- '+q[1]).join('\n'):'')+'\n\n—\nCek Peraturan Perusahaan · rfrlawoffice.my.id';
+ try{localStorage.setItem('cekPP',JSON.stringify(A))}catch(e){}
+ const print=$('cqPrint');if(print)print.addEventListener('click',()=>window.print());
 }
 $('cq').addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(!b)return;const id=b.closest('.cqi').dataset.id;A[id]=A[id]===b.dataset.v?undefined:b.dataset.v;if(!A[id])delete A[id];render();});
 $('cqCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(text);$('cqMsg').textContent='Hasil tersalin.';}catch(e){$('cqMsg').textContent='Browser menolak menyalin otomatis.';}});
