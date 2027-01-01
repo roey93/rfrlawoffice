@@ -395,7 +395,7 @@ function render(){
   $('cqScore').textContent=answered<N?`${answered} / ${N}`:(hit.length?`${hit.length} temuan`:'Tidak ada temuan');
   $('cqSub').textContent=answered<N?'pertanyaan terjawab':(hit.length?'hal yang perlu ditinjau':'berdasarkan jawaban Anda');
   $('cqCount').innerHTML=answered?`<span>Risiko tinggi <b>${hi.length}</b></span><span>Risiko sedang <b>${md.length}</b></span><span>Perlu dipastikan <b>${unk.length}</b></span>`:'';
-  const item=(q,cls,lbl)=>`<div class="cqf ${cls}"><b>${lbl}</b> ${q[4]} <small>${q[5]} UU 27/2026</small></div>`;
+  const item=(q,cls,lbl)=>{const group=Q.find(s=>s[1].includes(q))?.[0]||'Pemeriksaan';return `<div class="cqf ${cls}"><small>${group}</small><b>${lbl}</b> ${q[4]} <small>${q[5]} UU 27/2026</small></div>`;};
   let h=hi.map(q=>item(q,'hi','Tinggi.')).join('')+md.map(q=>item(q,'md','Sedang.')).join('');
   if(unk.length)h+=`<div class="cqf un"><b>Perlu dipastikan.</b> ${unk.length} hal belum diketahui jawabannya: ${unk.map(q=>q[5]).join('; ')}.</div>`;
   if(answered&&!h)h='<p class="hint">Belum ada ketidaksesuaian yang teridentifikasi dari jawaban yang sudah diberikan. Ini bukan sertifikasi kepatuhan dan tidak menggantikan pemeriksaan naskah PP/PKB serta praktik kerja.</p>';
